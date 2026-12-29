@@ -47,11 +47,14 @@
       <trans-unit id="MSC.wem_planning.nextWeek">
         <source>Next week</source>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.slot">
+        <source>1 slot</source>
+      </trans-unit>
       <trans-unit id="MSC.wem_planning.slots">
-        <source>{0} no slot|{1} 1 slot|]1,Inf[ %count% slots</source>
+        <source>%s slots</source>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.minutes">
-        <source>%count% min</source>
+        <source>%s min</source>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.yourDetails">
         <source>Your details</source>
@@ -147,7 +150,7 @@
         <source>Yes, cancel</source>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.moveQuestion">
-        <source>Move the booking to %date% at %time%?</source>
+        <source>Move the booking to %s at %s?</source>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.moveConfirm">
         <source>Yes, move</source>

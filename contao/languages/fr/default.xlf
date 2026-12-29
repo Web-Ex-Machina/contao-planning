@@ -62,13 +62,17 @@
         <source>Next week</source>
         <target>Semaine suivante</target>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.slot">
+        <source>1 slot</source>
+        <target>1 créneau</target>
+      </trans-unit>
       <trans-unit id="MSC.wem_planning.slots">
-        <source>{0} no slot|{1} 1 slot|]1,Inf[ %count% slots</source>
-        <target>{0} aucun créneau|{1} 1 créneau|]1,Inf[ %count% créneaux</target>
+        <source>%s slots</source>
+        <target>%s créneaux</target>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.minutes">
-        <source>%count% min</source>
-        <target>%count% min</target>
+        <source>%s min</source>
+        <target>%s min</target>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.yourDetails">
         <source>Your details</source>
@@ -195,8 +199,8 @@
         <target>Oui, annuler</target>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.moveQuestion">
-        <source>Move the booking to %date% at %time%?</source>
-        <target>Déplacer le rendez-vous au %date% à %time% ?</target>
+        <source>Move the booking to %s at %s?</source>
+        <target>Déplacer le rendez-vous au %s à %s ?</target>
       </trans-unit>
       <trans-unit id="MSC.wem_planning.moveConfirm">
         <source>Yes, move</source>

@@ -59,7 +59,7 @@
                 <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
 
             {% elseif step == 'move_confirm' %}
-                <p>{{ 'MSC.wem_planning.moveQuestion'|trans({'%date%': view.newDate|date('d/m/Y'), '%time%': view.newTime}) }}</p>
+                <p>{{ 'MSC.wem_planning.moveQuestion'|trans([view.newDate|date('d/m/Y'), view.newTime]) }}</p>
                 <form method="post" action="{{ view.action }}">
                     <input type="hidden" name="FORM_SUBMIT" value="{{ view.formId }}">
                     <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">

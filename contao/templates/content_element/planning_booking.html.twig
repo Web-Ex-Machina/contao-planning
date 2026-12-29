@@ -25,7 +25,7 @@
                     <li class="planning__choice">
                         <a href="{{ type.url }}">
                             <span class="planning__choice-title">{{ type.title }}</span>
-                            <span class="planning__choice-meta">{{ 'MSC.wem_planning.minutes'|trans({'%count%': type.duration}) }}</span>
+                            <span class="planning__choice-meta">{{ 'MSC.wem_planning.minutes'|trans([type.duration]) }}</span>
                         </a>
                         {% if type.description %}<div class="planning__choice-text">{{ type.description|raw }}</div>{% endif %}
                     </li>
