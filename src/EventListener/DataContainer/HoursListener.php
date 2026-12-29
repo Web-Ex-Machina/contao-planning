@@ -9,6 +9,7 @@ use Contao\DataContainer;
 use Contao\StringUtil;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use WEM\PlanningBundle\Util\TimeOfDay;
 
@@ -17,6 +18,7 @@ class HoursListener
     public function __construct(
         private readonly Connection $connection,
         private readonly TranslatorInterface $translator,
+        private readonly RequestStack $requestStack,
     ) {
     }
 
@@ -37,7 +39,9 @@ class HoursListener
     public function saveEnd(mixed $value, DataContainer $dc): int
     {
         $end = $this->toMinutes((string) $value);
-        $start = $this->toMinutes((string) ($dc->getCurrentRecord()['startTime'] ?? '0:00'), true);
+        // Contao saves fields in a batch: the stored row still has the old start, so read the submitted one.
+        $submitted = $this->requestStack->getCurrentRequest()?->request->get('startTime');
+        $start = null !== $submitted ? $this->toMinutes((string) $submitted) : $this->toMinutes((string) ($dc->getCurrentRecord()['startTime'] ?? '0'), true);
 
         if ($end <= $start) {
             throw new \RuntimeException($this->translator->trans('tl_wem_planning_hours.endBeforeStart', [], 'contao_tl_wem_planning_hours'));

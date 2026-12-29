@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace WEM\PlanningBundle\Tests\Integration;
 
 use Contao\DataContainer;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use WEM\PlanningBundle\EventListener\DataContainer\HoursListener;
 use WEM\PlanningBundle\EventListener\DataContainer\ResourceOptionsListener;
@@ -48,9 +50,20 @@ class OptionListenersTest extends DatabaseTestCase
             ->willReturn('All')
         ;
 
-        $options = (new HoursListener(self::$db, $translator))->planningOptions($this->dc(['pid' => $r]));
+        $options = $this->hoursListener($translator, [])->planningOptions($this->dc(['pid' => $r]));
 
         $this->assertSame([0 => 'All', $a => 'A', $b => 'B'], $options);
+    }
+
+    public function testEndComparedWithSubmittedStart(): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+
+        $this->assertSame(600, $this->hoursListener($translator, ['startTime' => '08:00'])->saveEnd('10:00', $this->dc(['startTime' => 840])));
+
+        $this->expectExceptionMessage('tl_wem_planning_hours.endBeforeStart');
+        $this->hoursListener($translator, ['startTime' => '13:00'])->saveEnd('12:30', $this->dc(['startTime' => 540]));
     }
 
     public function testEndBeforeStartRejected(): void
@@ -60,12 +73,23 @@ class OptionListenersTest extends DatabaseTestCase
             ->method('trans')
             ->willReturnArgument(0)
         ;
-        $listener = new HoursListener(self::$db, $translator);
+        $listener = $this->hoursListener($translator, []);
 
         $this->assertSame(600, $listener->saveEnd('10:00', $this->dc(['startTime' => 540])));
 
         $this->expectExceptionMessage('tl_wem_planning_hours.endBeforeStart');
         $listener->saveEnd('09:00', $this->dc(['startTime' => 540]));
+    }
+
+    /**
+     * @param array<string, string> $post
+     */
+    private function hoursListener(TranslatorInterface $translator, array $post): HoursListener
+    {
+        $stack = new RequestStack();
+        $stack->push(Request::create('/contao', 'POST', $post));
+
+        return new HoursListener(self::$db, $translator, $stack);
     }
 
     /**
