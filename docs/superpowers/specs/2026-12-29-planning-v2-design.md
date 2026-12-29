@@ -15,7 +15,7 @@ The v1 code (Contao 3 module) is thrown away. Only the idea stays.
 v1 has a real security hole: anyone holding or guessing a token can cancel
 another person's booking. v2 must close it.
 
-## Goals (V1 sellable)
+## Goals (v2.0)
 
 1. Several **resources** (people or rooms) per planning, each with own weekly
    hours and closed days.
@@ -31,14 +31,16 @@ another person's booking. v2 must close it.
 7. **Emails** via Notification Center 2: booked (client + staff), confirmed,
    refused, moved, cancelled, reminder X hours before.
 
+8. **Calendar sync** per resource (details: see Calendar sync section).
+9. **Online payment** through gateway SDKs, Stripe and PayPal first
+   (details: see Payment section).
+
 ## Non-goals (later)
 
-- Calendar sync (Google/Outlook/CalDAV). Design must let it plug in as extra
-  "busy" blocks.
-- Online payment. Keep a `price` field on booking types, unused in V1.
 - Installation schema, Go Live check, MCP integration (other bundles of the
   spec; they will declare against this bundle later).
-- Upgrade path from v1 data. Sites on v1 stay on v1 (v1 branch kept).
+- Any upgrade from v1: no data migration, no compat layer, no 1.x branch.
+  Old sites pin the 0.1.x tags.
 - Recurring bookings, group bookings (several people in one slot), waiting list.
 
 ## Anti-goals
@@ -116,10 +118,10 @@ label. A resource holiday is planning 0 + that resource.
 `tl_wem_planning_type` (pid → planning) — what can be booked.
 title, alias, description, duration (min), bufferBefore, bufferAfter (min),
 resources (multi-select of the planning's resources), autoConfirm,
-price (unused in V1), sorting, published.
+payment fields (see Payment), sorting, published.
 
 `tl_wem_planning_booking` (pid → planning).
-type, resource, start, end, status (`pending|confirmed|refused|cancelled|expired`),
+type, resource, start, end, status (`awaiting_payment|pending|confirmed|refused|cancelled|expired`),
 firstname, lastname, email, phone, message, tokenHash, createdAt,
 reminderSentAt, history (serialized log of status changes).
 
@@ -192,6 +194,70 @@ Confirm is refused once the booking has started.
 Editing a booking's start/resource in BE re-checks availability (warns, staff
 may force).
 
+### Calendar sync (two-way, user decided)
+
+Per resource, one or more connected calendars.
+- **Read:** busy events from the staff calendar become busy blocks
+  (a second `BusyBlockProviderInterface`). Synced into
+  `tl_wem_planning_busy` (resource, connection, start, end, externalId,
+  updatedAt) so slot pages never call a remote API live.
+- **Write:** each `pending`/`confirmed` booking is pushed as an event in the
+  chosen calendar; move updates it, cancel/refuse/expire deletes it.
+  Mapping kept on the booking (`externalEventId`, `connection`).
+- Providers (builder's call, user did not object): Google Calendar and
+  Microsoft 365 (Graph) by OAuth 2; ICS URL as read-only fallback for the rest
+  (Apple, others). Provider = tagged `CalendarProviderInterface`.
+- `tl_wem_planning_calendar` (pid → resource): provider, label, calendarId,
+  read (bool), write (bool), encrypted refresh token, lastSyncAt, lastError.
+  Tokens encrypted with a key from the environment (`WEM_PLANNING_SECRET`).
+- Staff connect their own account from the back office (OAuth redirect);
+  admin can connect for them. OAuth client id/secret per site in
+  `config/config.yaml` / env, not in DB.
+- Sync: incremental pull every 5 min via Contao cron + console command;
+  push right after each booking change (Symfony Messenger, sync transport by
+  default so it works without a worker).
+- Before booking, re-check against fresh busy data for that resource (one
+  pull if lastSyncAt is older than 5 min). Remote failure never blocks a
+  booking; it is logged and shown in the back office.
+
+### Payment
+
+Per booking type: `paymentMode` (none / optional / required), `price`,
+`depositType` (full / fixed / percent), `depositValue`, `gateways`
+(which enabled gateways are offered).
+
+Flow: after the contact form, booking is created with status
+`awaiting_payment` and the slot is held for `paymentHold` minutes (planning
+setting, default 15). Visitor is redirected to the gateway. Paid → normal
+flow (`pending` or `confirmed` per autoConfirm). Not paid in time → cron sets
+`expired`, slot freed. Payment state is driven by the gateway **webhook**,
+verified by signature; the return URL only displays status (no trust in the
+browser — the spec's Paytweak/Sherlock bug).
+
+`tl_wem_planning_payment` (pid → booking): gateway, externalId, amount,
+currency, status (`pending|paid|failed|refunded|partially_refunded`), raw
+payload (last webhook), createdAt, updatedAt. Several rows allowed
+(payment + refunds).
+
+Gateways: `PaymentGatewayInterface` (tagged services): createCheckout,
+handleWebhook, refund(amount), capabilities (supportsRefund,
+supportsPartialRefund). V1 ships Stripe (stripe/stripe-php, Checkout
+Session) and PayPal (paypal server SDK, Orders v2). Keys and webhook secrets in
+env; test/live per environment. Later gateways (bank contracts like LCL
+Sherlock, Paytweak) plug in the same way.
+
+**Refund policy is configurable** (user decided), because it depends on each
+gateway's bank contract. Per planning, overridable per booking type:
+- `refundOnCancel`: none / manual (staff decide) / automatic full /
+  automatic percent (`refundPercent`).
+- `refundUntil`: hours before start (after that, falls back to
+  `refundLateMode`: none / manual).
+- `refundOnRefuse`: none / manual / automatic full.
+Automatic modes run only if the gateway reports the matching capability;
+otherwise they degrade to manual and the back office shows "refund to do".
+Staff can always refund by hand (any amount up to paid) from the booking.
+Notification events add: payment received, payment failed, refunded.
+
 ### Permissions (back office)
 
 Standard Contao pattern (like news archives), fields on `tl_user` and
@@ -246,5 +312,4 @@ servers using a real crontab.
 - Move: if the type is autoConfirm, booking stays `confirmed`. Otherwise it
   goes back to `pending` and staff get a new request; the old slot is freed
   at once. "moved" notification replaces "confirmed" for that event.
-- v1 kept on a `1.x` branch cut from `main` (last tag 0.1.2) before the
-  deletion commit. v2 reaches `main` by PR, tagged 2.0.0.
+- v2 reaches `main` by PR, tagged 2.0.0.
