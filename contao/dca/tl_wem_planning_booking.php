@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Contao\DataContainer;
 use Contao\DC_Table;
+use WEM\PlanningBundle\Booking\BookingStatus;
 
 $GLOBALS['TL_DCA']['tl_wem_planning_booking'] = [
     'config' => [
@@ -83,7 +84,7 @@ $GLOBALS['TL_DCA']['tl_wem_planning_booking'] = [
         'status' => [
             'filter' => true,
             'inputType' => 'select',
-            'options' => ['awaiting_payment', 'pending', 'confirmed', 'refused', 'cancelled', 'expired'],
+            'options' => BookingStatus::values(),
             'reference' => &$GLOBALS['TL_LANG']['tl_wem_planning_booking']['statuses'],
             'eval' => ['readonly' => true, 'disabled' => true, 'tl_class' => 'w50'],
             'sql' => "varchar(32) NOT NULL default 'pending'",
