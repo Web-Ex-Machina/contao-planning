@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/modules.php" source-language="en">
+    <body>
+      <trans-unit id="MOD.wem_planning">
+        <source>Planning</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_plannings.0">
+        <source>Plannings</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_plannings.1">
+        <source>Booking agendas, types and bookings.</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_resources.0">
+        <source>Resources</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_resources.1">
+        <source>People or rooms that receive bookings, with their hours.</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_closures.0">
+        <source>Closures</source>
+      </trans-unit>
+      <trans-unit id="MOD.wem_planning_closures.1">
+        <source>Closed periods for a planning or a resource.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

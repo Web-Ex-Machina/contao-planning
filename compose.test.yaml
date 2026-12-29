@@ -1,0 +1,21 @@
+services:
+  php:
+    build: tools/docker
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: mysql://root:root@mysql:3306/planning_test
+    depends_on:
+      mysql:
+        condition: service_healthy
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: planning_test
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-proot"]
+      interval: 2s
+      retries: 30

@@ -1,0 +1,16 @@
+.planning__choices,.planning__slots,.planning__days{list-style:none;margin:0;padding:0}
+.planning__choice{margin:0 0 .75rem}
+.planning__choice a{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1rem;border:1px solid currentColor;border-radius:.375rem;text-decoration:none}
+.planning__days{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem}
+.planning__day a,.planning__day--closed{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.375rem;text-align:center;text-decoration:none}
+.planning__day--closed{opacity:.4}
+.planning__day-count{display:block;font-size:.85em}
+.planning__slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.planning__slot{display:inline-block;padding:.5rem .9rem;border:1px solid currentColor;border-radius:.375rem;text-decoration:none}
+.planning__week-nav{display:flex;justify-content:space-between;margin:0 0 .75rem}
+.planning__field{margin:0 0 1rem}
+.planning__field label{display:block}
+.planning__field--checkbox label{display:inline}
+.planning__field input:not([type=checkbox]),.planning__field textarea{width:100%;box-sizing:border-box}
+.planning__error{color:#b00020}
+.planning__back,.planning__change{display:inline-block;margin-top:1rem}

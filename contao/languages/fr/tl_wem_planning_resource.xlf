@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_resource.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_wem_planning_resource.name.0">
+        <source>Name</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.name.1">
+        <source>Name shown to visitors.</source>
+        <target>Nom affiché aux visiteurs.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.email.0">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.email.1">
+        <source>Gets staff notifications for own bookings.</source>
+        <target>Reçoit les notifications de ses propres réservations.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.description.0">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.description.1">
+        <source>Shown to visitors when choosing.</source>
+        <target>Affichée aux visiteurs lors du choix.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.image.0">
+        <source>Image</source>
+        <target>Image</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.image.1">
+        <source>Photo shown to visitors.</source>
+        <target>Photo affichée aux visiteurs.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.plannings.0">
+        <source>Plannings</source>
+        <target>Plannings</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.plannings.1">
+        <source>Plannings this resource works in. A shared resource is never booked twice at once.</source>
+        <target>Plannings où travaille cette ressource. Une ressource partagée n'est jamais réservée deux fois en même temps.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.user.0">
+        <source>Back-office user</source>
+        <target>Utilisateur back-office</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.user.1">
+        <source>User linked to this resource (for "own bookings" rights).</source>
+        <target>Utilisateur lié à cette ressource (pour le droit « ses réservations »).</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.published.0">
+        <source>Published</source>
+        <target>Publié</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.published.1">
+        <source>Resource can receive bookings.</source>
+        <target>La ressource peut recevoir des réservations.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.title_legend">
+        <source>Resource</source>
+        <target>Ressource</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.planning_legend">
+        <source>Plannings</source>
+        <target>Plannings</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.details_legend">
+        <source>Details</source>
+        <target>Détails</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.publish_legend">
+        <source>Publish</source>
+        <target>Publication</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.hours.0">
+        <source>Opening hours</source>
+        <target>Horaires</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.hours.1">
+        <source>Edit hours of resource ID %s</source>
+        <target>Modifier les horaires de la ressource ID %s</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

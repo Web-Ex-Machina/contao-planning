@@ -1,56 +1,46 @@
-Extension "Planning" for Contao Open Source CMS
-======================
+# Contao Planning
 
-Make Contao handle your schedule with this Planning Extension. Display your planning, configure your activity and let your customers book !
+Online booking for [Contao](https://contao.org) 5.7: visitors book a slot with one of several
+people or rooms, staff confirm or refuse, visitors move or cancel through a private link,
+emails and reminders go out through Notification Center.
 
-Functionnalities
--------------------
- * Configure plannings as many as you want.
- * Configure booking slots and types, depends on your activity
- * Manage bookings and send automatic reminders to admins & customers
- * Allow users to update/cancel their bookings
- * Export planning for the day, week, month
- * Sync with iCal or Google Agenda
+> Version 2 is a full rewrite. There is no upgrade path from 0.1.x; old sites stay on the 0.1.x tags.
 
-System requirements
--------------------
+## Requirements
 
- * Contao 3.*
- * Contao 4.* (Manager Edition)
+- PHP 8.3+
+- Contao 5.7
+- terminal42/notification_center 2
 
+## Install
 
-Installation
-------------
+```bash
+composer require webexmachina/contao-planning
+vendor/bin/contao-console contao:migrate
+```
 
-Clone the extension from Packagist (Contao Manager)
-or
-Download and paste the folder in system/modules of your Contao Website.
+## Set up
 
-Documentation
--------------
+1. **Planning → Resources**: add the people or rooms, link each to one or more plannings, add weekly hours.
+2. **Planning → Plannings**: create a planning, its booking types, and pick the notifications.
+3. Put the **Planning booking** content element on a page, and the **Planning manage** element on the page set as "manage page" in the planning.
 
- * [Change log][1]
- * [Git repository][2]
+## Cron
 
+Reminders and expiry run with the Contao cron (hourly). With a real crontab:
 
-License
--------
+```bash
+vendor/bin/contao-console wem:planning:run-cron
+```
 
-This extension is licensed under the terms of the Apache License 2.0. The full license text is
-available in the main folder.
+## Development
 
+Tests run in Docker (PHP 8.3 + MySQL 8):
 
-Getting support
----------------
+```bash
+tools/test.sh                              # phpunit
+tools/test.sh vendor/bin/ecs check
+tools/test.sh vendor/bin/phpstan analyse
+```
 
-Visit the [support page][3] to submit an issue or just get in touch :)
-
-
-Installing from Git
--------------------
-
-You can get the extension with this repository URL : [Github][2]
-
-[1]: CHANGELOG.md
-[2]: https://github.com/webexmachina/contao-planning
-[3]: https://www.webexmachina.fr/
+Design: `docs/superpowers/specs/2026-12-29-planning-v2-design.md`.

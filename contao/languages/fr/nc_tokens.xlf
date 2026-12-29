@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/nc_tokens.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="nc_tokens.wem_planning.booking_id">
+        <source>Booking ID</source>
+        <target>ID de la réservation</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_date">
+        <source>Booking date</source>
+        <target>Date du rendez-vous</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_start">
+        <source>Start time</source>
+        <target>Heure de début</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_end">
+        <source>End time</source>
+        <target>Heure de fin</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_status">
+        <source>Status</source>
+        <target>Statut</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_firstname">
+        <source>Client first name</source>
+        <target>Prénom du client</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_lastname">
+        <source>Client last name</source>
+        <target>Nom du client</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_email">
+        <source>Client email</source>
+        <target>E-mail du client</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_phone">
+        <source>Client phone</source>
+        <target>Téléphone du client</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_message">
+        <source>Client message</source>
+        <target>Message du client</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.type_title">
+        <source>Booking type</source>
+        <target>Type de rendez-vous</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.resource_name">
+        <source>Resource name</source>
+        <target>Nom de la ressource</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.resource_email">
+        <source>Resource email</source>
+        <target>E-mail de la ressource</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.planning_title">
+        <source>Planning title</source>
+        <target>Titre du planning</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.staff_email">
+        <source>Staff email</source>
+        <target>E-mail de l'équipe</target>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.manage_url">
+        <source>Personal link to move or cancel</source>
+        <target>Lien personnel pour déplacer ou annuler</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

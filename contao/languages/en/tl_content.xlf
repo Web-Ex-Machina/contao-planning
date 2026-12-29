@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_content.php" source-language="en">
+    <body>
+      <trans-unit id="tl_content.wem_planning.0">
+        <source>Planning</source>
+      </trans-unit>
+      <trans-unit id="tl_content.wem_planning.1">
+        <source>Planning to book in.</source>
+      </trans-unit>
+      <trans-unit id="tl_content.wem_planning_type.0">
+        <source>Fixed booking type</source>
+      </trans-unit>
+      <trans-unit id="tl_content.wem_planning_type.1">
+        <source>Optional: skip the type choice.</source>
+      </trans-unit>
+      <trans-unit id="tl_content.wem_planning_legend">
+        <source>Planning</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

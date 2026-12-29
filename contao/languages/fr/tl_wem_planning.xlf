@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_wem_planning.title.0">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.title.1">
+        <source>Name of the planning.</source>
+        <target>Nom du planning.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.alias.0">
+        <source>Alias</source>
+        <target>Alias</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.alias.1">
+        <source>Unique reference.</source>
+        <target>Référence unique.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.slotStep.0">
+        <source>Slot step</source>
+        <target>Pas des créneaux</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.slotStep.1">
+        <source>Minutes between two possible start times.</source>
+        <target>Minutes entre deux débuts possibles.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.minNotice.0">
+        <source>Minimum notice</source>
+        <target>Délai minimum</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.minNotice.1">
+        <source>Hours between now and the first bookable slot.</source>
+        <target>Heures entre maintenant et le premier créneau réservable.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.maxAhead.0">
+        <source>Booking horizon</source>
+        <target>Horizon de réservation</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.maxAhead.1">
+        <source>How many days ahead visitors can book.</source>
+        <target>Nombre de jours à l'avance où l'on peut réserver.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.changeUntil.0">
+        <source>Change deadline</source>
+        <target>Délai de modification</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.changeUntil.1">
+        <source>Hours before start until which visitors may move or cancel (0 = never).</source>
+        <target>Heures avant le début jusqu'auxquelles on peut déplacer ou annuler (0 = jamais).</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.expireAfter.0">
+        <source>Pending expiry</source>
+        <target>Expiration des demandes</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.expireAfter.1">
+        <source>Hours a booking may stay pending before it expires (0 = never).</source>
+        <target>Heures pendant lesquelles une demande peut rester en attente (0 = jamais).</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.reminderBefore.0">
+        <source>Reminder</source>
+        <target>Rappel</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.reminderBefore.1">
+        <source>Hours before start to send the reminder (0 = off).</source>
+        <target>Heures avant le début pour envoyer le rappel (0 = aucun).</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.manageJumpTo.0">
+        <source>Manage page</source>
+        <target>Page de gestion</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.manageJumpTo.1">
+        <source>Page holding the "Planning manage" element.</source>
+        <target>Page contenant l'élément « Gestion de réservation ».</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.staffEmail.0">
+        <source>Staff email</source>
+        <target>E-mail équipe</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.staffEmail.1">
+        <source>Comma-separated addresses that get staff notifications.</source>
+        <target>Adresses (séparées par des virgules) qui reçoivent les notifications équipe.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_booked.0">
+        <source>Notification: booked</source>
+        <target>Notification : réservation</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_booked.1">
+        <source>Sent when a booking is made.</source>
+        <target>Envoyée à la réservation.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_confirmed.0">
+        <source>Notification: confirmed</source>
+        <target>Notification : confirmation</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_confirmed.1">
+        <source>Sent when a booking is confirmed.</source>
+        <target>Envoyée à la confirmation.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_refused.0">
+        <source>Notification: refused</source>
+        <target>Notification : refus</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_refused.1">
+        <source>Sent when staff refuse a booking.</source>
+        <target>Envoyée quand l'équipe refuse.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_moved.0">
+        <source>Notification: moved</source>
+        <target>Notification : déplacement</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_moved.1">
+        <source>Sent when a booking is moved.</source>
+        <target>Envoyée au déplacement.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_cancelled.0">
+        <source>Notification: cancelled</source>
+        <target>Notification : annulation</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_cancelled.1">
+        <source>Sent when a booking is cancelled.</source>
+        <target>Envoyée à l'annulation.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_expired.0">
+        <source>Notification: expired</source>
+        <target>Notification : expiration</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_expired.1">
+        <source>Sent when a pending booking expires.</source>
+        <target>Envoyée quand une demande expire.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_reminder.0">
+        <source>Notification: reminder</source>
+        <target>Notification : rappel</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.nc_reminder.1">
+        <source>Sent before the booking.</source>
+        <target>Envoyée avant le rendez-vous.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.published.0">
+        <source>Published</source>
+        <target>Publié</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.published.1">
+        <source>Visitors can book in this planning.</source>
+        <target>Les visiteurs peuvent réserver dans ce planning.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.title_legend">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.rules_legend">
+        <source>Slot rules</source>
+        <target>Règles des créneaux</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.manage_legend">
+        <source>Manage link</source>
+        <target>Lien de gestion</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.notification_legend">
+        <source>Notifications</source>
+        <target>Notifications</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.publish_legend">
+        <source>Publish</source>
+        <target>Publication</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.types.0">
+        <source>Booking types</source>
+        <target>Types de rendez-vous</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.types.1">
+        <source>Edit booking types of planning ID %s</source>
+        <target>Modifier les types du planning ID %s</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.bookings.0">
+        <source>Bookings</source>
+        <target>Réservations</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning.bookings.1">
+        <source>Show bookings of planning ID %s</source>
+        <target>Voir les réservations du planning ID %s</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

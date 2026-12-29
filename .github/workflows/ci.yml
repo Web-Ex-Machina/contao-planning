@@ -1,0 +1,34 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    tests:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.3', '8.4']
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: root
+                    MYSQL_DATABASE: planning_test
+                ports: ['3306:3306']
+                options: --health-cmd="mysqladmin ping -proot" --health-interval=2s --health-retries=30
+        env:
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/planning_test
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: intl, gd, zip, pdo_mysql, sodium
+                  coverage: none
+            - run: composer install --no-interaction --no-progress
+            - run: vendor/bin/ecs check --no-progress-bar
+            - run: vendor/bin/phpstan analyse --no-progress
+            - run: vendor/bin/phpunit

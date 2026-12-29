@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_booking.php" source-language="en">
+    <body>
+      <trans-unit id="tl_wem_planning_booking.type.0">
+        <source>Booking type</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.type.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.resource.0">
+        <source>Resource</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.resource.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.start.0">
+        <source>Start</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.start.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.end.0">
+        <source>End</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.end.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.status.0">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.status.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.firstname.0">
+        <source>First name</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.firstname.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.lastname.0">
+        <source>Last name</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.lastname.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.email.0">
+        <source>Email</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.email.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.phone.0">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.phone.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.message.0">
+        <source>Message</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.message.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.tokenHash.0">
+        <source>Link hash</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.tokenHash.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.tokenNonce.0">
+        <source>Link code</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.tokenNonce.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.createdAt.0">
+        <source>Created</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.createdAt.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.reminderSentAt.0">
+        <source>Reminder sent</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.reminderSentAt.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.history.0">
+        <source>History</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.history.1">
+        <source></source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.booking_legend">
+        <source>Booking</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.contact_legend">
+        <source>Contact</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.awaiting_payment">
+        <source>Awaiting payment</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.pending">
+        <source>Pending</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.confirmed">
+        <source>Confirmed</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.refused">
+        <source>Refused</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.cancelled">
+        <source>Cancelled</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.statuses.expired">
+        <source>Expired</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.0">
+        <source>Force</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.1">
+        <source>Save even if the time is not free.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.0">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.1">
+        <source>Confirm booking ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.0">
+        <source>Refuse</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.1">
+        <source>Refuse booking ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.0">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.1">
+        <source>Cancel booking ID %s</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

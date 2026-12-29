@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/default.php" source-language="en">
+    <body>
+      <trans-unit id="CTE.wem_planning">
+        <source>Planning</source>
+      </trans-unit>
+      <trans-unit id="CTE.planning_booking.0">
+        <source>Planning booking</source>
+      </trans-unit>
+      <trans-unit id="CTE.planning_booking.1">
+        <source>Lets visitors book a slot.</source>
+      </trans-unit>
+      <trans-unit id="CTE.planning_manage.0">
+        <source>Planning manage</source>
+      </trans-unit>
+      <trans-unit id="CTE.planning_manage.1">
+        <source>Lets visitors move or cancel their booking from the personal link.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.unavailable">
+        <source>Online booking is not available right now.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.chooseType">
+        <source>What would you like to book?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.chooseResource">
+        <source>With whom?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.anyResource">
+        <source>No preference</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.noResource">
+        <source>Nobody can take this booking right now.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.chooseDay">
+        <source>Choose a day</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.chooseSlot">
+        <source>Choose a time</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.noSlot">
+        <source>No time left on this day.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.prevWeek">
+        <source>Previous week</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.nextWeek">
+        <source>Next week</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.slot">
+        <source>1 slot</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.slots">
+        <source>%s slots</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.minutes">
+        <source>%s min</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.yourDetails">
+        <source>Your details</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.book">
+        <source>Book</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.back">
+        <source>Back</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.change">
+        <source>Change</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.emailComing">
+        <source>You will get an email with a personal link to move or cancel.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.done.pending">
+        <source>Request sent: we will confirm soon.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.done.confirmed">
+        <source>Booking confirmed.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.firstname">
+        <source>First name</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.lastname">
+        <source>Last name</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.email">
+        <source>Email</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.phone">
+        <source>Phone</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.message">
+        <source>Message</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.field.consent">
+        <source>I agree that my details are used to handle this booking.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.required">
+        <source>This field is required.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.email">
+        <source>Please enter a valid email address.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.phone">
+        <source>Please enter a valid phone number.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.too_long">
+        <source>This text is too long.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.consent">
+        <source>Please accept to continue.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.slot_taken">
+        <source>This time was just taken. Please choose another one.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.1">
+        <source>Mon</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.2">
+        <source>Tue</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.3">
+        <source>Wed</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.4">
+        <source>Thu</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.5">
+        <source>Fri</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.6">
+        <source>Sat</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.weekday.7">
+        <source>Sun</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.linkInvalid">
+        <source>This link is not valid any more.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.move">
+        <source>Move</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancel">
+        <source>Cancel the booking</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelQuestion">
+        <source>Do you really want to cancel this booking?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelConfirm">
+        <source>Yes, cancel</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveQuestion">
+        <source>Move the booking to %s at %s?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveConfirm">
+        <source>Yes, move</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.tooLateToChange">
+        <source>This booking can no longer be changed online. Please contact us.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.moved">
+        <source>Your booking has been moved.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.cancelled">
+        <source>Your booking has been cancelled.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.too_late">
+        <source>It is too late to change this booking.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.pending">
+        <source>Pending</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.confirmed">
+        <source>Confirmed</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.confirm">
+        <source>Booking confirmed.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.refuse">
+        <source>Booking refused.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.cancel">
+        <source>Booking cancelled.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.notAllowed">
+        <source>This action is not possible for this booking any more.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.slotTaken">
+        <source>This time is not free (hours, closure or other booking). Tick "Force" to save anyway.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.own">
+        <source>Own resources (linked to the user)</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.view">
+        <source>View</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.confirm">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.refuse">
+        <source>Refuse</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.cancel">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.edit">
+        <source>Edit</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.delete">
+        <source>Delete</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.create">
+        <source>Create</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

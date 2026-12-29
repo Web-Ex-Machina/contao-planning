@@ -1,0 +1,74 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+{% trans_default_domain 'contao_default' %}
+
+{% block content %}
+    {% add 'wem_planning_css' to head %}
+        <link rel="stylesheet" href="{{ asset('bundles/wemplanning/planning.css') }}">
+    {% endadd %}
+
+    <div class="planning planning--manage planning--{{ step|replace({_: '-'}) }}">
+        {% if step == 'invalid' %}
+            <p class="planning__message">{{ 'MSC.wem_planning.linkInvalid'|trans }}</p>
+        {% else %}
+            <p class="planning__summary">
+                <strong>{{ view.summary.type }}</strong> · {{ view.summary.resource }}<br>
+                {{ view.summary.date|date('d/m/Y') }} {{ view.summary.time }}
+                <span class="planning__status planning__status--{{ view.summary.status }}">{{ ('MSC.wem_planning.status.' ~ view.summary.status)|trans }}</span>
+            </p>
+
+            {% if step == 'summary' %}
+                {% if view.message %}<p class="planning__message" role="status">{{ ('MSC.wem_planning.message.' ~ view.message)|trans }}</p>{% endif %}
+                {% if view.error %}<p class="planning__error" role="alert">{{ ('MSC.wem_planning.error.' ~ view.error)|trans }}</p>{% endif %}
+                {% if view.canChange %}
+                    <p class="planning__actions">
+                        <a class="planning__action" href="{{ view.moveUrl }}">{{ 'MSC.wem_planning.move'|trans }}</a>
+                        <a class="planning__action planning__action--cancel" href="{{ view.cancelUrl }}">{{ 'MSC.wem_planning.cancel'|trans }}</a>
+                    </p>
+                {% else %}
+                    <p class="planning__message">{{ 'MSC.wem_planning.tooLateToChange'|trans }}</p>
+                {% endif %}
+
+            {% elseif step == 'cancel_confirm' %}
+                <p>{{ 'MSC.wem_planning.cancelQuestion'|trans }}</p>
+                <form method="post" action="{{ view.action }}">
+                    <input type="hidden" name="FORM_SUBMIT" value="{{ view.formId }}">
+                    <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+                    <input type="hidden" name="action" value="cancel">
+                    <button type="submit" class="planning__submit">{{ 'MSC.wem_planning.cancelConfirm'|trans }}</button>
+                </form>
+                <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+
+            {% elseif step == 'cancelled' %}
+                <p class="planning__message" role="status">{{ 'MSC.wem_planning.message.cancelled'|trans }}</p>
+
+            {% elseif step == 'move_day' %}
+                <h3 class="planning__title">{{ 'MSC.wem_planning.chooseDay'|trans }}</h3>
+                {% include '@Contao/component/_planning_week.html.twig' with {week: view.week} only %}
+                <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+
+            {% elseif step == 'move_slot' %}
+                <h3 class="planning__title">{{ 'MSC.wem_planning.chooseSlot'|trans }} – {{ view.day|date('d/m/Y') }}</h3>
+                {% if view.error %}<p class="planning__error" role="alert">{{ ('MSC.wem_planning.error.' ~ view.error)|trans }}</p>{% endif %}
+                <ul class="planning__slots">
+                    {% for slot in view.slots %}
+                        <li><a class="planning__slot" href="{{ slot.url }}">{{ slot.time }}</a></li>
+                    {% else %}
+                        <li class="planning__message">{{ 'MSC.wem_planning.noSlot'|trans }}</li>
+                    {% endfor %}
+                </ul>
+                <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+
+            {% elseif step == 'move_confirm' %}
+                <p>{{ 'MSC.wem_planning.moveQuestion'|trans([view.newDate|date('d/m/Y'), view.newTime]) }}</p>
+                <form method="post" action="{{ view.action }}">
+                    <input type="hidden" name="FORM_SUBMIT" value="{{ view.formId }}">
+                    <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+                    <input type="hidden" name="action" value="move">
+                    <input type="hidden" name="slot" value="{{ view.slot }}">
+                    <button type="submit" class="planning__submit">{{ 'MSC.wem_planning.moveConfirm'|trans }}</button>
+                </form>
+                <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}
