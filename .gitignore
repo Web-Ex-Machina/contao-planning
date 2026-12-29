@@ -1,2 +1,7 @@
 # DEV FILES
-sftp-config.json 
+sftp-config.json
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.superpowers/
+/.composer-cache/

@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    _instanceof:
+        WEM\PlanningBundle\Availability\BusyBlockProviderInterface:
+            tags: ['wem_planning.busy_provider']
+
+    WEM\PlanningBundle\:
+        resource: '../src/'
+        exclude:
+            - '../src/ContaoManager/'
+            - '../src/WemPlanningBundle.php'
+            - '../src/Availability/{TimeRange,BusyBlock,PlanningRules,BookingTypeRules,ResourceSchedule,Slot}.php'
