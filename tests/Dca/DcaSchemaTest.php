@@ -51,6 +51,11 @@ class DcaSchemaTest extends TestCase
         }
     }
 
+    public function testBookingsOnlyCreatedThroughService(): void
+    {
+        $this->assertTrue(self::loadDca('tl_wem_planning_booking')['config']['notCreatable'] ?? false);
+    }
+
     public function testBookingIndexes(): void
     {
         $keys = self::loadDca('tl_wem_planning_booking')['config']['sql']['keys'];
