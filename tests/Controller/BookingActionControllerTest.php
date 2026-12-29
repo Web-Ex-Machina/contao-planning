@@ -87,7 +87,7 @@ class BookingActionControllerTest extends TestCase
                         }
 
                         $this->calls[] = "$method:$id";
-                    }
+                    },
                 )
             ;
         }

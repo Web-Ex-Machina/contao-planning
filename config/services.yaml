@@ -15,3 +15,5 @@ services:
             - '../src/Availability/{TimeRange,BusyBlock,PlanningRules,BookingTypeRules,ResourceSchedule,Slot}.php'
             - '../src/Booking/{BookingRequest,BookingStatus,Actor}.php'
             - '../src/Booking/{Event,Exception}/'
+            - '../src/Front/{FlowState,PageView}.php'
+            - '../src/Security/UserGrants.php'
