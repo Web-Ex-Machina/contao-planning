@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_type.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_wem_planning_type.title.0">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.title.1">
+        <source>E.g. "Haircut".</source>
+        <target>Par ex. « Coupe ».</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.alias.0">
+        <source>Alias</source>
+        <target>Alias</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.alias.1">
+        <source>Unique reference.</source>
+        <target>Référence unique.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.description.0">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.description.1">
+        <source>Shown to visitors.</source>
+        <target>Affichée aux visiteurs.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.duration.0">
+        <source>Duration</source>
+        <target>Durée</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.duration.1">
+        <source>Minutes.</source>
+        <target>Minutes.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.bufferBefore.0">
+        <source>Buffer before</source>
+        <target>Battement avant</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.bufferBefore.1">
+        <source>Free minutes needed before.</source>
+        <target>Minutes libres nécessaires avant.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.bufferAfter.0">
+        <source>Buffer after</source>
+        <target>Battement après</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.bufferAfter.1">
+        <source>Free minutes needed after.</source>
+        <target>Minutes libres nécessaires après.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.resources.0">
+        <source>Resources</source>
+        <target>Ressources</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.resources.1">
+        <source>Who can do this booking type.</source>
+        <target>Qui peut assurer ce type de rendez-vous.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.autoConfirm.0">
+        <source>Confirm automatically</source>
+        <target>Confirmer automatiquement</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.autoConfirm.1">
+        <source>Otherwise staff confirm each booking.</source>
+        <target>Sinon l'équipe confirme chaque réservation.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.published.0">
+        <source>Published</source>
+        <target>Publié</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.published.1">
+        <source>Visitors can choose this type.</source>
+        <target>Les visiteurs peuvent choisir ce type.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.title_legend">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.time_legend">
+        <source>Duration</source>
+        <target>Durée</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.resource_legend">
+        <source>Resources and confirmation</source>
+        <target>Ressources et confirmation</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_type.publish_legend">
+        <source>Publish</source>
+        <target>Publication</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

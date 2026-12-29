@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_closure.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_wem_planning_closure.planning.0">
+        <source>Planning</source>
+        <target>Planning</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.planning.1">
+        <source>Empty = every planning (resource holiday).</source>
+        <target>Vide = tous les plannings (congé d'une ressource).</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.resource.0">
+        <source>Resource</source>
+        <target>Ressource</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.resource.1">
+        <source>Empty = every resource of the planning.</source>
+        <target>Vide = toutes les ressources du planning.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.start.0">
+        <source>From</source>
+        <target>Du</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.start.1">
+        <source>Start of the closure.</source>
+        <target>Début de la fermeture.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.end.0">
+        <source>To</source>
+        <target>Au</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.end.1">
+        <source>End of the closure.</source>
+        <target>Fin de la fermeture.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.label.0">
+        <source>Label</source>
+        <target>Libellé</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.label.1">
+        <source>Reason, e.g. "Holidays".</source>
+        <target>Motif, par ex. « Congés ».</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.closure_legend">
+        <source>Closure</source>
+        <target>Fermeture</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_closure.period_legend">
+        <source>Period</source>
+        <target>Période</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

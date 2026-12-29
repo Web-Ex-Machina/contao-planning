@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_hours.php" source-language="en">
+    <body>
+      <trans-unit id="tl_wem_planning_hours.planning.0">
+        <source>Planning</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.planning.1">
+        <source>Planning these hours apply to (empty = all plannings of the resource).</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekday.0">
+        <source>Weekday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekday.1">
+        <source>Day of the week.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.startTime.0">
+        <source>Opens at</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.startTime.1">
+        <source>Format HH:MM.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.endTime.0">
+        <source>Closes at</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.endTime.1">
+        <source>Format HH:MM.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.hours_legend">
+        <source>Hours</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.allPlannings">
+        <source>All plannings</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.invalidTime">
+        <source>Please enter a time as HH:MM.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.endBeforeStart">
+        <source>Closing time must be after opening time.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.1">
+        <source>Monday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.2">
+        <source>Tuesday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.3">
+        <source>Wednesday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.4">
+        <source>Thursday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.5">
+        <source>Friday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.6">
+        <source>Saturday</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_hours.weekdays.7">
+        <source>Sunday</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

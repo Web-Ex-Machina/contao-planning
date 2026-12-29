@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_wem_planning_resource.php" source-language="en">
+    <body>
+      <trans-unit id="tl_wem_planning_resource.name.0">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.name.1">
+        <source>Name shown to visitors.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.email.0">
+        <source>Email</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.email.1">
+        <source>Gets staff notifications for own bookings.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.description.0">
+        <source>Description</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.description.1">
+        <source>Shown to visitors when choosing.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.image.0">
+        <source>Image</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.image.1">
+        <source>Photo shown to visitors.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.plannings.0">
+        <source>Plannings</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.plannings.1">
+        <source>Plannings this resource works in. A shared resource is never booked twice at once.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.user.0">
+        <source>Back-office user</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.user.1">
+        <source>User linked to this resource (for "own bookings" rights).</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.published.0">
+        <source>Published</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.published.1">
+        <source>Resource can receive bookings.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.title_legend">
+        <source>Resource</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.planning_legend">
+        <source>Plannings</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.details_legend">
+        <source>Details</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.publish_legend">
+        <source>Publish</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.hours.0">
+        <source>Opening hours</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_resource.hours.1">
+        <source>Edit hours of resource ID %s</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
