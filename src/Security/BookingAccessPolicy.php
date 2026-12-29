@@ -51,6 +51,33 @@ class BookingAccessPolicy
     }
 
     /**
+     * Closure scope: planning 0 = every planning, resource 0 = every resource of the planning.
+     * A site-wide closure (both 0) is admin-only.
+     *
+     * @param array<string, mixed>      $closure
+     * @param array<string, mixed>|null $resource the closure's resource row (when resource > 0)
+     */
+    public function canAccessClosure(UserGrants $user, array $closure, array|null $resource): bool
+    {
+        if ($user->isAdmin) {
+            return true;
+        }
+
+        $planningId = (int) ($closure['planning'] ?? 0);
+        $resourceId = (int) ($closure['resource'] ?? 0);
+
+        if (0 === $planningId && 0 === $resourceId) {
+            return false;
+        }
+
+        if ($planningId > 0 && !$this->canAccessPlanning($user, $planningId)) {
+            return false;
+        }
+
+        return 0 === $resourceId || (null !== $resource && $this->canAccessResource($user, $resource));
+    }
+
+    /**
      * @param list<array<string, mixed>> $resources
      *
      * @return list<int>

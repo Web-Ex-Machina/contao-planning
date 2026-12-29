@@ -31,6 +31,21 @@ class PermissionFilterListenerTest extends TestCase
         $this->assertSame([['FIND_IN_SET(resource, ?)', '100,101']], $GLOBALS['TL_DCA']['tl_wem_planning_booking']['list']['sorting']['filter']);
     }
 
+    public function testClosuresFilteredToGrantedScope(): void
+    {
+        $GLOBALS['TL_DCA']['tl_wem_planning_closure'] = ['list' => ['sorting' => []]];
+        $security = $this->createStub(Security::class);
+        $security->method('getUser')->willReturn(TestUser::user($this, ['wem_planning_plannings' => [10], 'wem_planning_resources' => [100]]));
+        $db = $this->createStub(Connection::class);
+        $db->method('fetchAllAssociative')->willReturnCallback(static fn (string $sql): array => str_contains($sql, 'closure')
+            ? [['id' => 1, 'planning' => 10, 'resource' => 0], ['id' => 2, 'planning' => 0, 'resource' => 0], ['id' => 3, 'planning' => 11, 'resource' => 0], ['id' => 4, 'planning' => 0, 'resource' => 100]]
+            : [['id' => 100, 'user' => 0]]);
+
+        (new PermissionFilterListener(new BookingAccessPolicy(), $security, $db))->closures();
+
+        $this->assertSame([1, 4], $GLOBALS['TL_DCA']['tl_wem_planning_closure']['list']['sorting']['root']);
+    }
+
     public function testNothingGrantedShowsNothing(): void
     {
         $listener = $this->listener([]);

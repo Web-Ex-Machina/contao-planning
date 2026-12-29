@@ -48,6 +48,30 @@ class PermissionFilterListener
         }
     }
 
+    #[AsCallback(table: 'tl_wem_planning_closure', target: 'config.onload')]
+    public function closures(): void
+    {
+        if (null === ($user = $this->grants())) {
+            return;
+        }
+
+        $resources = [];
+
+        foreach ($this->connection->fetchAllAssociative('SELECT id, user FROM tl_wem_planning_resource') as $row) {
+            $resources[(int) $row['id']] = $row;
+        }
+
+        $ids = [];
+
+        foreach ($this->connection->fetchAllAssociative('SELECT id, planning, resource FROM tl_wem_planning_closure') as $closure) {
+            if ($this->policy->canAccessClosure($user, $closure, $resources[(int) $closure['resource']] ?? null)) {
+                $ids[] = (int) $closure['id'];
+            }
+        }
+
+        $GLOBALS['TL_DCA']['tl_wem_planning_closure']['list']['sorting']['root'] = $ids ?: [0];
+    }
+
     /**
      * Grants of a non-admin back-office user, null when nothing must be filtered.
      */
