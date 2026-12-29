@@ -134,7 +134,7 @@ class BookingNotificationListenerTest extends TestCase
                     $sent[] = [$id, $tokens];
 
                     return new ReceiptCollection();
-                }
+                },
             )
         ;
 

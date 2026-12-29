@@ -1,0 +1,19 @@
+{% trans_default_domain 'contao_default' %}
+<div class="planning__week">
+    <nav class="planning__week-nav">
+        {% if week.prevUrl %}<a class="planning__prev" href="{{ week.prevUrl }}">{{ 'MSC.wem_planning.prevWeek'|trans }}</a>{% endif %}
+        {% if week.nextUrl %}<a class="planning__next" href="{{ week.nextUrl }}">{{ 'MSC.wem_planning.nextWeek'|trans }}</a>{% endif %}
+    </nav>
+    <ol class="planning__days">
+        {% for day in week.days %}
+            <li class="planning__day{% if not day.url %} planning__day--closed{% endif %}">
+                {% set label %}<span class="planning__day-name">{{ ('MSC.wem_planning.weekday.' ~ day.weekday)|trans }}</span> <span class="planning__day-date">{{ day.date|date('d/m') }}</span>{% endset %}
+                {% if day.url %}
+                    <a href="{{ day.url }}">{{ label }} <span class="planning__day-count">{{ 'MSC.wem_planning.slots'|trans({'%count%': day.slots}) }}</span></a>
+                {% else %}
+                    {{ label }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</div>

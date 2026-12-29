@@ -1,0 +1,101 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+{% trans_default_domain 'contao_default' %}
+
+{% block content %}
+    {% add 'wem_planning_css' to head %}
+        <link rel="stylesheet" href="{{ asset('bundles/wemplanning/planning.css') }}">
+    {% endadd %}
+
+    <div class="planning planning--{{ step }}">
+        {% if view.type is defined and view.type and step not in ['type', 'done'] %}
+            <p class="planning__context">
+                <strong>{{ view.type.title }}</strong>
+                {% if view.resource %} · {{ view.resource }}{% endif %}
+                {% if view.changeUrl is defined %}<a class="planning__change" href="{{ view.changeUrl }}">{{ 'MSC.wem_planning.change'|trans }}</a>{% endif %}
+            </p>
+        {% endif %}
+
+        {% if step == 'unavailable' %}
+            <p class="planning__message">{{ 'MSC.wem_planning.unavailable'|trans }}</p>
+
+        {% elseif step == 'type' %}
+            <h3 class="planning__title">{{ 'MSC.wem_planning.chooseType'|trans }}</h3>
+            <ul class="planning__choices">
+                {% for type in view.types %}
+                    <li class="planning__choice">
+                        <a href="{{ type.url }}">
+                            <span class="planning__choice-title">{{ type.title }}</span>
+                            <span class="planning__choice-meta">{{ 'MSC.wem_planning.minutes'|trans({'%count%': type.duration}) }}</span>
+                        </a>
+                        {% if type.description %}<div class="planning__choice-text">{{ type.description|raw }}</div>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+
+        {% elseif step == 'resource' %}
+            <h3 class="planning__title">{{ 'MSC.wem_planning.chooseResource'|trans }}</h3>
+            <ul class="planning__choices">
+                {% if view.anyUrl %}
+                    <li class="planning__choice planning__choice--any"><a href="{{ view.anyUrl }}">{{ 'MSC.wem_planning.anyResource'|trans }}</a></li>
+                {% endif %}
+                {% for resource in view.resources %}
+                    <li class="planning__choice">
+                        <a href="{{ resource.url }}"><span class="planning__choice-title">{{ resource.name }}</span></a>
+                        {% if resource.description %}<div class="planning__choice-text">{{ resource.description|raw }}</div>{% endif %}
+                    </li>
+                {% else %}
+                    <li class="planning__message">{{ 'MSC.wem_planning.noResource'|trans }}</li>
+                {% endfor %}
+            </ul>
+            {% if view.backUrl %}<a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>{% endif %}
+
+        {% elseif step == 'day' %}
+            <h3 class="planning__title">{{ 'MSC.wem_planning.chooseDay'|trans }}</h3>
+            {% include '@Contao/component/_planning_week.html.twig' with {week: view.week} only %}
+
+        {% elseif step == 'slot' %}
+            <h3 class="planning__title">{{ 'MSC.wem_planning.chooseSlot'|trans }} – {{ view.day|date('d/m/Y') }}</h3>
+            {% if view.error %}<p class="planning__error" role="alert">{{ ('MSC.wem_planning.error.' ~ view.error)|trans }}</p>{% endif %}
+            <ul class="planning__slots">
+                {% for slot in view.slots %}
+                    <li><a class="planning__slot" href="{{ slot.url }}">{{ slot.time }}</a></li>
+                {% else %}
+                    <li class="planning__message">{{ 'MSC.wem_planning.noSlot'|trans }}</li>
+                {% endfor %}
+            </ul>
+            <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+
+        {% elseif step == 'form' %}
+            <h3 class="planning__title">{{ 'MSC.wem_planning.yourDetails'|trans }}</h3>
+            <p class="planning__summary">{{ view.summary.date|date('d/m/Y') }} {{ view.summary.time }}{% if view.summary.resource %} · {{ view.summary.resource }}{% endif %}</p>
+            <form class="planning__form" method="post" action="{{ view.action }}" novalidate>
+                <input type="hidden" name="FORM_SUBMIT" value="{{ view.formId }}">
+                <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+                {% for field in ['firstname', 'lastname', 'email', 'phone'] %}
+                    <div class="planning__field{% if view.errors[field] is defined %} planning__field--error{% endif %}">
+                        <label for="planning-{{ field }}">{{ ('MSC.wem_planning.field.' ~ field)|trans }}{% if field != 'phone' %} *{% endif %}</label>
+                        <input id="planning-{{ field }}" name="{{ field }}" type="{{ field == 'email' ? 'email' : (field == 'phone' ? 'tel' : 'text') }}" value="{{ view.values[field] }}"{% if field != 'phone' %} required{% endif %} maxlength="{{ field == 'phone' ? 64 : 255 }}"{% if view.errors[field] is defined %} aria-invalid="true" aria-describedby="planning-{{ field }}-error"{% endif %}>
+                        {% if view.errors[field] is defined %}<p id="planning-{{ field }}-error" class="planning__error">{{ ('MSC.wem_planning.error.' ~ view.errors[field])|trans }}</p>{% endif %}
+                    </div>
+                {% endfor %}
+                <div class="planning__field">
+                    <label for="planning-message">{{ 'MSC.wem_planning.field.message'|trans }}</label>
+                    <textarea id="planning-message" name="message" maxlength="2000">{{ view.values.message }}</textarea>
+                    {% if view.errors.message is defined %}<p class="planning__error">{{ ('MSC.wem_planning.error.' ~ view.errors.message)|trans }}</p>{% endif %}
+                </div>
+                <div class="planning__field planning__field--checkbox{% if view.errors.consent is defined %} planning__field--error{% endif %}">
+                    <input id="planning-consent" name="consent" type="checkbox" value="1" required{% if view.values.consent %} checked{% endif %}>
+                    <label for="planning-consent">{{ 'MSC.wem_planning.field.consent'|trans }} *</label>
+                    {% if view.errors.consent is defined %}<p class="planning__error">{{ 'MSC.wem_planning.error.consent'|trans }}</p>{% endif %}
+                </div>
+                <button type="submit" class="planning__submit">{{ 'MSC.wem_planning.book'|trans }}</button>
+            </form>
+            <a class="planning__back" href="{{ view.backUrl }}">{{ 'MSC.wem_planning.back'|trans }}</a>
+
+        {% elseif step == 'done' %}
+            <h3 class="planning__title">{{ ('MSC.wem_planning.done.' ~ view.summary.status)|trans }}</h3>
+            <p class="planning__summary">{{ view.summary.type }} – {{ view.summary.date|date('d/m/Y') }} {{ view.summary.time }}</p>
+            <p class="planning__message">{{ 'MSC.wem_planning.emailComing'|trans }}</p>
+        {% endif %}
+    </div>
+{% endblock %}
