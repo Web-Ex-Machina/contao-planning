@@ -2,7 +2,7 @@
 Extension "Planning" for Contao Open Source CMS
 ========
 
-2.0.0 - Unreleased
+2.0.0 - 2026-12-29
 - Full rewrite for Contao 5.7 (PHP 8.3, Symfony 7.4)
 - Several resources per planning, resources shared across plannings
 - Secure personal link to move or cancel a booking
