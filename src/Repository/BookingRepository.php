@@ -6,6 +6,7 @@ namespace WEM\PlanningBundle\Repository;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 
 class BookingRepository
 {
@@ -68,7 +69,7 @@ class BookingRepository
              WHERE b.resource = ? AND b.status IN (?) AND b.start < ? AND b.end > ? AND b.id != ?
              ORDER BY b.start',
             [$resourceId, self::BLOCKING, $to, $from, $ignoreId ?? 0],
-            [null, ArrayParameterType::STRING],
+            [ParameterType::INTEGER, ArrayParameterType::STRING, ParameterType::INTEGER, ParameterType::INTEGER, ParameterType::INTEGER],
         );
     }
 
