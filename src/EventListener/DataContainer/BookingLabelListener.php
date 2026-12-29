@@ -12,8 +12,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use WEM\PlanningBundle\Util\TimeZoneProvider;
 
 /**
- * Bookings list label. Names come raw from anonymous visitors: escape them here, Contao
- * does not escape list labels.
+ * Bookings list label. Names come raw from anonymous visitors: escape them here,
+ * Contao does not escape list labels.
  */
 #[AsCallback(table: 'tl_wem_planning_booking', target: 'list.label.label')]
 class BookingLabelListener

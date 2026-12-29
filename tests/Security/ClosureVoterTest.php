@@ -50,7 +50,10 @@ class ClosureVoterTest extends TestCase
     private function vote(array $grants, object $action): int
     {
         $resources = $this->createStub(ResourceRepository::class);
-        $resources->method('find')->willReturnCallback(static fn (int $id): array => ['id' => $id, 'user' => 0]);
+        $resources
+            ->method('find')
+            ->willReturnCallback(static fn (int $id): array => ['id' => $id, 'user' => 0])
+        ;
 
         return (new ClosureVoter(new BookingAccessPolicy(), $resources))->vote(TestUser::token($this, $grants), $action, [ContaoCorePermissions::DC_PREFIX.'tl_wem_planning_closure']);
     }

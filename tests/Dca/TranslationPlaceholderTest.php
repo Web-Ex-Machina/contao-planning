@@ -7,7 +7,8 @@ namespace WEM\PlanningBundle\Tests\Dca;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Contao runs vsprintf() on labels of "contao_*" domains: only positional %s placeholders work.
+ * Contao runs vsprintf() on labels of "contao_*" domains: only positional %s
+ * placeholders work.
  */
 class TranslationPlaceholderTest extends TestCase
 {
@@ -32,7 +33,7 @@ class TranslationPlaceholderTest extends TestCase
     public function testTemplatesPassPositionalParameters(): void
     {
         foreach (glob(__DIR__.'/../../contao/templates/*/*.twig') as $file) {
-            $this->assertDoesNotMatchRegularExpression("/\\|trans\\(\\{/", file_get_contents($file), basename($file));
+            $this->assertDoesNotMatchRegularExpression('/\\|trans\\(\\{/', file_get_contents($file), basename($file));
         }
     }
 }

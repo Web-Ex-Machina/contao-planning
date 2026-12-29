@@ -13,6 +13,7 @@ use WEM\PlanningBundle\Availability\ScheduleLoader;
 use WEM\PlanningBundle\Booking\Actor;
 use WEM\PlanningBundle\Booking\BookingRequest;
 use WEM\PlanningBundle\Booking\BookingService;
+use WEM\PlanningBundle\Booking\BookingStatus;
 use WEM\PlanningBundle\Booking\BookingToken;
 use WEM\PlanningBundle\Booking\Event\BookingChangedEvent;
 use WEM\PlanningBundle\Booking\Exception\SlotTakenException;
@@ -204,6 +205,24 @@ class BookingServiceTest extends DatabaseTestCase
 
         $this->expectException(TransitionNotAllowedException::class);
         $this->service()->confirm($a, $this->now());
+    }
+
+    public function testStaleStatusIsNotOverwritten(): void
+    {
+        $id = $this->service()->book($this->request($this->manualType, '2026-03-09 09:00'), $this->now())['id'];
+        $stale = $this->row($id);
+        $this->service()->cancel($id, Actor::Staff, $this->now());
+
+        $service = $this->service();
+        $write = new \ReflectionMethod($service, 'write');
+
+        try {
+            $write->invoke($service, $stale, BookingStatus::Confirmed, Actor::Staff, $this->now(), []);
+            $this->fail('A change made meanwhile must win.');
+        } catch (TransitionNotAllowedException) {
+        }
+
+        $this->assertSame('cancelled', $this->row($id)['status']);
     }
 
     public function testHistoryAndEventDispatched(): void

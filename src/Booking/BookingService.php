@@ -206,7 +206,11 @@ class BookingService
         $history = \is_array($history) ? $history : [];
         $history[] = $this->historyEntry($now, $from, $to, $by);
 
-        $this->bookings->update((int) $booking['id'], ['status' => $to->value, 'history' => serialize($history)] + $extra);
+        // Conditional on the status we decided from: a change made meanwhile (visitor vs
+        // staff) wins.
+        if (!$this->bookings->updateIfStatus((int) $booking['id'], $from->value, ['status' => $to->value, 'history' => serialize($history)] + $extra)) {
+            throw new TransitionNotAllowedException('Booking changed meanwhile.');
+        }
     }
 
     /**

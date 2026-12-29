@@ -51,8 +51,8 @@ class BookingAccessPolicy
     }
 
     /**
-     * Closure scope: planning 0 = every planning, resource 0 = every resource of the planning.
-     * A site-wide closure (both 0) is admin-only.
+     * Closure scope: planning 0 = every planning, resource 0 = every resource of the
+     * planning. A site-wide closure (both 0) is admin-only.
      *
      * @param array<string, mixed>      $closure
      * @param array<string, mixed>|null $resource the closure's resource row (when resource > 0)

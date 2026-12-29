@@ -58,7 +58,10 @@ class OptionListenersTest extends DatabaseTestCase
     public function testEndComparedWithSubmittedStart(): void
     {
         $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
+        $translator
+            ->method('trans')
+            ->willReturnArgument(0)
+        ;
 
         $this->assertSame(600, $this->hoursListener($translator, ['startTime' => '08:00'])->saveEnd('10:00', $this->dc(['startTime' => 840])));
 

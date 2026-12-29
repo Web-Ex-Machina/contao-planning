@@ -15,7 +15,10 @@ class BookingLabelListenerTest extends TestCase
     public function testVisitorInputIsEscaped(): void
     {
         $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturn('Pending');
+        $translator
+            ->method('trans')
+            ->willReturn('Pending')
+        ;
 
         $label = (new BookingLabelListener($translator, new TimeZoneProvider('Europe/Paris'), 'd.m.Y H:i'))(
             ['start' => (new \DateTimeImmutable('2026-03-09 09:00', new \DateTimeZone('Europe/Paris')))->getTimestamp(), 'lastname' => '<img src=x onerror=alert(1)>', 'firstname' => 'A"b', 'status' => 'pending'],

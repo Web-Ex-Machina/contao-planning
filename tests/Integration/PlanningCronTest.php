@@ -102,7 +102,7 @@ class PlanningCronTest extends DatabaseTestCase
             BookingChangedEvent::class,
             function (BookingChangedEvent $e): void {
                 $this->events[] = $e->event.':'.$e->bookingId;
-            }
+            },
         );
 
         return new PlanningCron($s->bookings, $s->bookingService, $s->dispatcher);

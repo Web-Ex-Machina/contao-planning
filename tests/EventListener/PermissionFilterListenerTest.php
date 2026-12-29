@@ -37,9 +37,12 @@ class PermissionFilterListenerTest extends TestCase
         $security = $this->createStub(Security::class);
         $security->method('getUser')->willReturn(TestUser::user($this, ['wem_planning_plannings' => [10], 'wem_planning_resources' => [100]]));
         $db = $this->createStub(Connection::class);
-        $db->method('fetchAllAssociative')->willReturnCallback(static fn (string $sql): array => str_contains($sql, 'closure')
+        $db
+            ->method('fetchAllAssociative')
+            ->willReturnCallback(static fn (string $sql): array => str_contains($sql, 'closure')
             ? [['id' => 1, 'planning' => 10, 'resource' => 0], ['id' => 2, 'planning' => 0, 'resource' => 0], ['id' => 3, 'planning' => 11, 'resource' => 0], ['id' => 4, 'planning' => 0, 'resource' => 100]]
-            : [['id' => 100, 'user' => 0]]);
+            : [['id' => 100, 'user' => 0]])
+        ;
 
         (new PermissionFilterListener(new BookingAccessPolicy(), $security, $db))->closures();
 

@@ -38,6 +38,17 @@ class BookingRepository
     }
 
     /**
+     * Updates only if the status is still $expectedStatus. Returns false when it
+     * changed meanwhile.
+     *
+     * @param array<string, mixed> $row
+     */
+    public function updateIfStatus(int $id, string $expectedStatus, array $row): bool
+    {
+        return 1 === (int) $this->connection->update('tl_wem_planning_booking', $row + ['tstamp' => time()], ['id' => $id, 'status' => $expectedStatus]);
+    }
+
+    /**
      * @return array<string, mixed>|null
      */
     public function find(int $id): array|null

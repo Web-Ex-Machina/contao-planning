@@ -39,7 +39,8 @@ class HoursListener
     public function saveEnd(mixed $value, DataContainer $dc): int
     {
         $end = $this->toMinutes((string) $value);
-        // Contao saves fields in a batch: the stored row still has the old start, so read the submitted one.
+        // Contao saves fields in a batch: the stored row still has the old start, so
+        // read the submitted one.
         $submitted = $this->requestStack->getCurrentRequest()?->request->get('startTime');
         $start = null !== $submitted ? $this->toMinutes((string) $submitted) : $this->toMinutes((string) ($dc->getCurrentRecord()['startTime'] ?? '0'), true);
 
