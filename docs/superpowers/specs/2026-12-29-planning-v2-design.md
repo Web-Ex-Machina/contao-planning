@@ -156,8 +156,10 @@ taken, pick another".
 
 ### Secure personal link
 
-- On booking, generate 32 random bytes → base64url token. Store only
-  `sha256(token)` in `tokenHash`.
+- Token = base64url(HMAC-SHA256(kernel.secret, "{id}:{nonce}")), nonce =
+  16 random bytes per booking. Store nonce + `sha256(token)` in `tokenHash`.
+  Server can rebuild the link for later mails (confirmed, moved, reminder).
+  Cancel/refuse/expire clear both.
 - Link: `{manageJumpTo}?booking={token}`.
 - Lookup by hash, compare with `hash_equals`.
 - Link works only while status is `pending|confirmed` and now < start.
@@ -299,8 +301,8 @@ servers using a real crontab.
 ## Builder's calls (not discussed with user)
 
 - Table and field names above.
-- Random token + stored hash rather than Symfony `UriSigner` (revocable,
-  no secret rotation issue).
+- HMAC token with stored nonce (revocable, rebuildable for later mails;
+  rotating kernel.secret kills open links).
 - State in query string rather than session.
 - 404 for invalid manage links.
 - Consent checkbox on contact form (GDPR); retention left to form-data-manager
