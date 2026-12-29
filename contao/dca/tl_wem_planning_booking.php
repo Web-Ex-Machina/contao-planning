@@ -10,7 +10,8 @@ $GLOBALS['TL_DCA']['tl_wem_planning_booking'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
         'ptable' => 'tl_wem_planning',
-        // Bookings are made through BookingService (front end); a bare DCA row would skip the link, history and mails.
+        // Bookings are made through BookingService (front end); a bare DCA row would
+        // skip the link, history and mails.
         'notCreatable' => true,
         'notCopyable' => true,
         'enableVersioning' => true,
