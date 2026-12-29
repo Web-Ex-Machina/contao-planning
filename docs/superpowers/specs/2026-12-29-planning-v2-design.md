@@ -132,7 +132,7 @@ Input: planning rules, booking type, one or more resources, date range, now.
 For each resource and day:
 1. Take hour ranges for that weekday.
 2. Remove closures (planning-wide and resource).
-3. Remove busy blocks: existing `pending` and `confirmed` bookings of that
+3. Remove busy blocks: existing `awaiting_payment` (while held), `pending` and `confirmed` bookings of that
    resource **in every planning**, each widened by its type's buffers.
 4. Walk the ranges in `slotStep` steps; keep starts where
    `[start − bufferBefore, start + duration + bufferAfter]` fits.
