@@ -226,7 +226,7 @@ class BookingServiceTest extends DatabaseTestCase
             BookingChangedEvent::class,
             function (BookingChangedEvent $e): void {
                 $this->events[] = $e;
-            }
+            },
         );
         $bookings = new BookingRepository(self::$db);
 

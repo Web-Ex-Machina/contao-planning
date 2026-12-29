@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/nc_tokens.php" source-language="en">
+    <body>
+      <trans-unit id="nc_tokens.wem_planning.booking_id">
+        <source>Booking ID</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_date">
+        <source>Booking date</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_start">
+        <source>Start time</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_end">
+        <source>End time</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_firstname">
+        <source>Client first name</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_lastname">
+        <source>Client last name</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_email">
+        <source>Client email</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_phone">
+        <source>Client phone</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.booking_message">
+        <source>Client message</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.type_title">
+        <source>Booking type</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.resource_name">
+        <source>Resource name</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.resource_email">
+        <source>Resource email</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.planning_title">
+        <source>Planning title</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.staff_email">
+        <source>Staff email</source>
+      </trans-unit>
+      <trans-unit id="nc_tokens.wem_planning.manage_url">
+        <source>Personal link to move or cancel</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

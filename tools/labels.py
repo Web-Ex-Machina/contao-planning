@@ -134,3 +134,26 @@ LABELS = {
         }),
     },
 }
+
+LABELS['nc_tokens'] = plain('nc_tokens.wem_planning', {
+    'booking_id': ('Booking ID', 'ID de la réservation'),
+    'booking_date': ('Booking date', 'Date du rendez-vous'),
+    'booking_start': ('Start time', 'Heure de début'),
+    'booking_end': ('End time', 'Heure de fin'),
+    'booking_status': ('Status', 'Statut'),
+    'booking_firstname': ('Client first name', 'Prénom du client'),
+    'booking_lastname': ('Client last name', 'Nom du client'),
+    'booking_email': ('Client email', 'E-mail du client'),
+    'booking_phone': ('Client phone', 'Téléphone du client'),
+    'booking_message': ('Client message', 'Message du client'),
+    'type_title': ('Booking type', 'Type de rendez-vous'),
+    'resource_name': ('Resource name', 'Nom de la ressource'),
+    'resource_email': ('Resource email', 'E-mail de la ressource'),
+    'planning_title': ('Planning title', 'Titre du planning'),
+    'staff_email': ('Staff email', 'E-mail de l\'équipe'),
+    'manage_url': ('Personal link to move or cancel', 'Lien personnel pour déplacer ou annuler'),
+})
+LABELS['tl_nc_notification'] = {
+    'tl_nc_notification.type.wem_planning.0': ('Planning booking', 'Réservation planning'),
+    'tl_nc_notification.type.wem_planning.1': ('Sent on booking events (booked, confirmed, refused, moved, cancelled, expired, reminder).', 'Envoyée lors des événements de réservation (réservation, confirmation, refus, déplacement, annulation, expiration, rappel).'),
+}

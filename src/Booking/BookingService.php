@@ -97,7 +97,7 @@ class BookingService
                 $this->bookings->update($id, ['tokenHash' => $this->tokens->hash($token)]);
 
                 return ['id' => $id, 'token' => $token];
-            }
+            },
         );
 
         $this->dispatcher->dispatch(new BookingChangedEvent($result['id'], 'booked'));
@@ -140,7 +140,7 @@ class BookingService
                     'end' => $newStart->getTimestamp() + $typeRules->duration * 60,
                     'reminderSentAt' => 0,
                 ]);
-            }
+            },
         );
 
         $this->dispatcher->dispatch(new BookingChangedEvent($id, 'moved'));

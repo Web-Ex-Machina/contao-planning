@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_nc_notification.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_nc_notification.type.wem_planning.0">
+        <source>Planning booking</source>
+        <target>Réservation planning</target>
+      </trans-unit>
+      <trans-unit id="tl_nc_notification.type.wem_planning.1">
+        <source>Sent on booking events (booked, confirmed, refused, moved, cancelled, expired, reminder).</source>
+        <target>Envoyée lors des événements de réservation (réservation, confirmation, refus, déplacement, annulation, expiration, rappel).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
