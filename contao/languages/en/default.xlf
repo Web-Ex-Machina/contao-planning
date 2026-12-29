@@ -170,6 +170,45 @@
       <trans-unit id="MSC.wem_planning.status.confirmed">
         <source>Confirmed</source>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.confirm">
+        <source>Booking confirmed.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.refuse">
+        <source>Booking refused.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.cancel">
+        <source>Booking cancelled.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.notAllowed">
+        <source>This action is not possible for this booking any more.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.slotTaken">
+        <source>This time is not free (hours, closure or other booking). Tick "Force" to save anyway.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.own">
+        <source>Own resources (linked to the user)</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.view">
+        <source>View</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.confirm">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.refuse">
+        <source>Refuse</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.cancel">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.edit">
+        <source>Edit</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.delete">
+        <source>Delete</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.create">
+        <source>Create</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

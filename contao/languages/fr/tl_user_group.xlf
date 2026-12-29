@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_user_group.php" source-language="en" target-language="fr">
+    <body>
+      <trans-unit id="tl_user_group.wem_planning_plannings.0">
+        <source>Plannings</source>
+        <target>Plannings</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_plannings.1">
+        <source>Plannings this account can see.</source>
+        <target>Plannings visibles par ce compte.</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_planningp.0">
+        <source>Planning rights</source>
+        <target>Droits sur les plannings</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_planningp.1">
+        <source>What this account may do on plannings, types and resources.</source>
+        <target>Ce que ce compte peut faire sur les plannings, types et ressources.</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_resources.0">
+        <source>Resources</source>
+        <target>Ressources</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_resources.1">
+        <source>Resources whose bookings this account can see.</source>
+        <target>Ressources dont ce compte voit les réservations.</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_bookingp.0">
+        <source>Booking rights</source>
+        <target>Droits sur les réservations</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_bookingp.1">
+        <source>What this account may do on bookings.</source>
+        <target>Ce que ce compte peut faire sur les réservations.</target>
+      </trans-unit>
+      <trans-unit id="tl_user_group.wem_planning_legend">
+        <source>Planning rights</source>
+        <target>Droits planning</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

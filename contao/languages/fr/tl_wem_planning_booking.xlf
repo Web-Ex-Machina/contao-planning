@@ -154,6 +154,38 @@
         <source>Expired</source>
         <target>Expirée</target>
       </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.0">
+        <source>Force</source>
+        <target>Forcer</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.1">
+        <source>Save even if the time is not free.</source>
+        <target>Enregistrer même si l'horaire n'est pas libre.</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.0">
+        <source>Confirm</source>
+        <target>Confirmer</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.1">
+        <source>Confirm booking ID %s</source>
+        <target>Confirmer la réservation ID %s</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.0">
+        <source>Refuse</source>
+        <target>Refuser</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.1">
+        <source>Refuse booking ID %s</source>
+        <target>Refuser la réservation ID %s</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.0">
+        <source>Cancel</source>
+        <target>Annuler</target>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.1">
+        <source>Cancel booking ID %s</source>
+        <target>Annuler la réservation ID %s</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

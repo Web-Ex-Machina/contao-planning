@@ -116,6 +116,30 @@
       <trans-unit id="tl_wem_planning_booking.statuses.expired">
         <source>Expired</source>
       </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.0">
+        <source>Force</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.forceSlot.1">
+        <source>Save even if the time is not free.</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.0">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.confirm.1">
+        <source>Confirm booking ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.0">
+        <source>Refuse</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.refuse.1">
+        <source>Refuse booking ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.0">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="tl_wem_planning_booking.cancel.1">
+        <source>Cancel booking ID %s</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

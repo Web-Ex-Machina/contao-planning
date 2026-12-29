@@ -8,14 +8,17 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Resource choices limited to the resources of one planning.
  */
 class ResourceOptionsListener
 {
-    public function __construct(private readonly Connection $connection)
-    {
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly TranslatorInterface $translator,
+    ) {
     }
 
     /**
@@ -37,6 +40,18 @@ class ResourceOptionsListener
         $planningId = (int) ($dc->getCurrentRecord()['planning'] ?? 0);
 
         return 0 === $planningId ? $this->all() : $this->forPlanning($planningId);
+    }
+
+    /**
+     * Rights field on users and groups: "own resources" plus every resource.
+     *
+     * @return array<int|string, string>
+     */
+    #[AsCallback(table: 'tl_user', target: 'fields.wem_planning_resources.options')]
+    #[AsCallback(table: 'tl_user_group', target: 'fields.wem_planning_resources.options')]
+    public function forUserRights(): array
+    {
+        return ['own' => $this->translator->trans('MSC.wem_planning.rights.own', [], 'contao_default')] + $this->all();
     }
 
     /**

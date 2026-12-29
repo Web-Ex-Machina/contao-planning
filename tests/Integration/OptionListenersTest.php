@@ -19,7 +19,7 @@ class OptionListenersTest extends DatabaseTestCase
         $r2 = $this->resource([$b], ['name' => 'Paul']);
         $r3 = $this->resource([$a], ['name' => 'Zoe', 'sorting' => 1]);
 
-        $options = (new ResourceOptionsListener(self::$db))->forParentPlanning($this->dc(['pid' => $a]));
+        $options = (new ResourceOptionsListener(self::$db, $this->createStub(TranslatorInterface::class)))->forParentPlanning($this->dc(['pid' => $a]));
 
         $this->assertSame([$r3 => 'Zoe', $r1 => 'Marie'], $options);
         $this->assertArrayNotHasKey($r2, $options);
@@ -31,8 +31,8 @@ class OptionListenersTest extends DatabaseTestCase
         $this->resource([$a]);
         $this->resource([], ['name' => 'Paul']);
 
-        $this->assertCount(2, (new ResourceOptionsListener(self::$db))->forClosure($this->dc(['planning' => 0])));
-        $this->assertCount(1, (new ResourceOptionsListener(self::$db))->forClosure($this->dc(['planning' => $a])));
+        $this->assertCount(2, (new ResourceOptionsListener(self::$db, $this->createStub(TranslatorInterface::class)))->forClosure($this->dc(['planning' => 0])));
+        $this->assertCount(1, (new ResourceOptionsListener(self::$db, $this->createStub(TranslatorInterface::class)))->forClosure($this->dc(['planning' => $a])));
     }
 
     public function testHoursPlanningOptionsAreResourcePlanningsPlusAll(): void

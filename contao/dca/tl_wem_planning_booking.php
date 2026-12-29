@@ -34,12 +34,24 @@ $GLOBALS['TL_DCA']['tl_wem_planning_booking'] = [
         ],
         'operations' => [
             'edit',
+            'confirm' => [
+                'href' => '',
+                'icon' => 'ok.svg',
+            ],
+            'refuse' => [
+                'href' => '',
+                'icon' => 'error.svg',
+            ],
+            'cancel' => [
+                'href' => '',
+                'icon' => 'delete--disabled.svg',
+            ],
             'delete',
             'show',
         ],
     ],
     'palettes' => [
-        'default' => '{booking_legend},type,resource,start,end,status;{contact_legend},firstname,lastname,email,phone,message',
+        'default' => '{booking_legend},type,resource,start,forceSlot,end,status;{contact_legend},firstname,lastname,email,phone,message',
     ],
     'fields' => [
         'id' => [
@@ -76,9 +88,13 @@ $GLOBALS['TL_DCA']['tl_wem_planning_booking'] = [
             'eval' => ['mandatory' => true, 'rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql' => 'int(10) unsigned NOT NULL default 0',
         ],
+        'forceSlot' => [
+            'inputType' => 'checkbox',
+            'eval' => ['doNotSaveEmpty' => true, 'tl_class' => 'w50 m12'],
+        ],
         'end' => [
             'inputType' => 'text',
-            'eval' => ['mandatory' => true, 'rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'eval' => ['rgxp' => 'datim', 'readonly' => true, 'tl_class' => 'w50'],
             'sql' => 'int(10) unsigned NOT NULL default 0',
         ],
         'status' => [

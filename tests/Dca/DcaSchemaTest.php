@@ -15,8 +15,13 @@ class DcaSchemaTest extends TestCase
         'tl_wem_planning_hours' => ['id', 'pid', 'tstamp', 'planning', 'weekday', 'startTime', 'endTime'],
         'tl_wem_planning_closure' => ['id', 'tstamp', 'planning', 'resource', 'start', 'end', 'label'],
         'tl_wem_planning_type' => ['id', 'pid', 'tstamp', 'title', 'alias', 'description', 'duration', 'bufferBefore', 'bufferAfter', 'resources', 'autoConfirm', 'sorting', 'published'],
-        'tl_wem_planning_booking' => ['id', 'pid', 'tstamp', 'type', 'resource', 'start', 'end', 'status', 'firstname', 'lastname', 'email', 'phone', 'message', 'tokenHash', 'tokenNonce', 'createdAt', 'reminderSentAt', 'history'],
+        'tl_wem_planning_booking' => ['id', 'pid', 'tstamp', 'type', 'resource', 'start', 'forceSlot', 'end', 'status', 'firstname', 'lastname', 'email', 'phone', 'message', 'tokenHash', 'tokenNonce', 'createdAt', 'reminderSentAt', 'history'],
     ];
+
+    /**
+     * Form-only fields without a column.
+     */
+    public const VIRTUAL = ['forceSlot'];
 
     /**
      * @return iterable<string, array{string, list<string>}>
@@ -40,7 +45,9 @@ class DcaSchemaTest extends TestCase
         $this->assertSame($fields, array_keys($dca['fields']));
 
         foreach ($dca['fields'] as $name => $field) {
-            $this->assertArrayHasKey('sql', $field, $name);
+            if (!\in_array($name, self::VIRTUAL, true)) {
+                $this->assertArrayHasKey('sql', $field, $name);
+            }
         }
     }
 

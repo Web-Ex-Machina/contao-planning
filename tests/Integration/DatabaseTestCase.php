@@ -41,6 +41,10 @@ abstract class DatabaseTestCase extends TestCase
         $lines = [];
 
         foreach ($dca['fields'] as $name => $field) {
+            if (!isset($field['sql'])) {
+                continue;
+            }
+
             $sql = $field['sql'];
 
             if (\is_array($sql)) {

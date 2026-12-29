@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="php" original="src/Resources/contao/languages/en/tl_user.php" source-language="en">
+    <body>
+      <trans-unit id="tl_user.wem_planning_plannings.0">
+        <source>Plannings</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_plannings.1">
+        <source>Plannings this account can see.</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_planningp.0">
+        <source>Planning rights</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_planningp.1">
+        <source>What this account may do on plannings, types and resources.</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_resources.0">
+        <source>Resources</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_resources.1">
+        <source>Resources whose bookings this account can see.</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_bookingp.0">
+        <source>Booking rights</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_bookingp.1">
+        <source>What this account may do on bookings.</source>
+      </trans-unit>
+      <trans-unit id="tl_user.wem_planning_legend">
+        <source>Planning rights</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

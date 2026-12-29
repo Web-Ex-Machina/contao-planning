@@ -224,3 +224,33 @@ LABELS['default'].update(plain('MSC.wem_planning', {
     'status.pending': ('Pending', 'En attente'),
     'status.confirmed': ('Confirmed', 'Confirmé'),
 }))
+
+LABELS['default'].update(plain('MSC.wem_planning', {
+    'be.confirm': ('Booking confirmed.', 'Réservation confirmée.'),
+    'be.refuse': ('Booking refused.', 'Réservation refusée.'),
+    'be.cancel': ('Booking cancelled.', 'Réservation annulée.'),
+    'be.notAllowed': ('This action is not possible for this booking any more.', 'Cette action n\'est plus possible pour cette réservation.'),
+    'be.slotTaken': ('This time is not free (hours, closure or other booking). Tick "Force" to save anyway.', 'Cet horaire n\'est pas libre (horaires, fermeture ou autre réservation). Cochez « Forcer » pour enregistrer quand même.'),
+    'rights.own': ('Own resources (linked to the user)', 'Ses propres ressources (liées à l\'utilisateur)'),
+    'rights.view': ('View', 'Voir'), 'rights.confirm': ('Confirm', 'Confirmer'), 'rights.refuse': ('Refuse', 'Refuser'),
+    'rights.cancel': ('Cancel', 'Annuler'), 'rights.edit': ('Edit', 'Modifier'), 'rights.delete': ('Delete', 'Supprimer'),
+    'rights.create': ('Create', 'Créer'),
+}))
+LABELS[f'{P}_booking'].update({
+    **fields(f'{P}_booking', [('forceSlot', 'Force', 'Save even if the time is not free.', 'Forcer', 'Enregistrer même si l\'horaire n\'est pas libre.')]),
+    **plain(f'{P}_booking', {
+        'confirm.0': ('Confirm', 'Confirmer'), 'confirm.1': ('Confirm booking ID %s', 'Confirmer la réservation ID %s'),
+        'refuse.0': ('Refuse', 'Refuser'), 'refuse.1': ('Refuse booking ID %s', 'Refuser la réservation ID %s'),
+        'cancel.0': ('Cancel', 'Annuler'), 'cancel.1': ('Cancel booking ID %s', 'Annuler la réservation ID %s'),
+    }),
+})
+for t in ('tl_user', 'tl_user_group'):
+    LABELS[t] = {
+        **fields(t, [
+            ('wem_planning_plannings', 'Plannings', 'Plannings this account can see.', 'Plannings', 'Plannings visibles par ce compte.'),
+            ('wem_planning_planningp', 'Planning rights', 'What this account may do on plannings, types and resources.', 'Droits sur les plannings', 'Ce que ce compte peut faire sur les plannings, types et ressources.'),
+            ('wem_planning_resources', 'Resources', 'Resources whose bookings this account can see.', 'Ressources', 'Ressources dont ce compte voit les réservations.'),
+            ('wem_planning_bookingp', 'Booking rights', 'What this account may do on bookings.', 'Droits sur les réservations', 'Ce que ce compte peut faire sur les réservations.'),
+        ]),
+        f'{t}.wem_planning_legend': ('Planning rights', 'Droits planning'),
+    }

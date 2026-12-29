@@ -226,6 +226,58 @@
         <source>Confirmed</source>
         <target>Confirmé</target>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.confirm">
+        <source>Booking confirmed.</source>
+        <target>Réservation confirmée.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.refuse">
+        <source>Booking refused.</source>
+        <target>Réservation refusée.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.cancel">
+        <source>Booking cancelled.</source>
+        <target>Réservation annulée.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.notAllowed">
+        <source>This action is not possible for this booking any more.</source>
+        <target>Cette action n'est plus possible pour cette réservation.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.be.slotTaken">
+        <source>This time is not free (hours, closure or other booking). Tick "Force" to save anyway.</source>
+        <target>Cet horaire n'est pas libre (horaires, fermeture ou autre réservation). Cochez « Forcer » pour enregistrer quand même.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.own">
+        <source>Own resources (linked to the user)</source>
+        <target>Ses propres ressources (liées à l'utilisateur)</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.view">
+        <source>View</source>
+        <target>Voir</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.confirm">
+        <source>Confirm</source>
+        <target>Confirmer</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.refuse">
+        <source>Refuse</source>
+        <target>Refuser</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.cancel">
+        <source>Cancel</source>
+        <target>Annuler</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.edit">
+        <source>Edit</source>
+        <target>Modifier</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.delete">
+        <source>Delete</source>
+        <target>Supprimer</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.rights.create">
+        <source>Create</source>
+        <target>Créer</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
