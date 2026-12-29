@@ -57,7 +57,7 @@ class PlanningBookingControllerTest extends TestCase
                     $data['args'] = [$p, $t];
 
                     return $view;
-                }
+                },
             )
         ;
 
@@ -73,7 +73,7 @@ class PlanningBookingControllerTest extends TestCase
                 $data += $t->getData();
 
                 return new Response('ok');
-            }
+            },
         );
 
         $controller = new PlanningBookingController($page);

@@ -5,10 +5,6 @@ declare(strict_types=1);
 namespace WEM\PlanningBundle\Front;
 
 use Symfony\Component\HttpFoundation\Request;
-use WEM\PlanningBundle\Availability\AvailabilityCalculator;
-use WEM\PlanningBundle\Availability\ScheduleLoader;
-use WEM\PlanningBundle\Availability\Slot;
-use WEM\PlanningBundle\Availability\TimeRange;
 use WEM\PlanningBundle\Booking\BookingRequest;
 use WEM\PlanningBundle\Booking\BookingService;
 use WEM\PlanningBundle\Booking\BookingToken;
@@ -30,8 +26,7 @@ class BookingPage
         private readonly PlanningRepository $plannings,
         private readonly ResourceRepository $resources,
         private readonly BookingRepository $bookings,
-        private readonly ScheduleLoader $scheduleLoader,
-        private readonly AvailabilityCalculator $calculator,
+        private readonly SlotBrowser $slotBrowser,
         private readonly BookingService $bookingService,
         private readonly BookingToken $tokens,
         private readonly TimeZoneProvider $timeZone,
@@ -65,7 +60,7 @@ class BookingPage
                 'anyUrl' => \count($resources) > 1 ? $this->url(array_merge($state->query(), ['resource' => 'any'])) : null,
                 'backUrl' => $state->typeFixed ? null : $this->url([]),
             ]),
-            'day' => new PageView('day', ['week' => $this->week($planningId, $state, $resources, $now)] + $this->context($types, $resources, $state)),
+            'day' => new PageView('day', ['week' => $this->slotBrowser->week($planningId, (int) $state->typeId, $this->resourceIds($state, $resources), $state->week, $now, $state->query('week', 'day', 'slot'))] + $this->context($types, $resources, $state)),
             'slot' => $this->slotView($planningId, $state, $resources, $types, $now, null),
             'form' => $this->form($request, $planningId, $state, $resources, $types, $now),
         };
@@ -77,10 +72,9 @@ class BookingPage
      */
     private function form(Request $request, int $planningId, FlowState $state, array $resources, array $types, \DateTimeImmutable $now): PageView
     {
-        $start = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', (string) $state->slot, $this->timeZone->get());
-        $offered = $start && \in_array($start->getTimestamp(), array_map(static fn (Slot $s): int => $s->start->getTimestamp(), $this->slots($planningId, $state, $resources, $start->setTime(0, 0), $start->setTime(0, 0)->modify('+1 day'), $now)), true);
+        $start = $this->slotBrowser->parseSlot($state->slot);
 
-        if (!$start || !$offered) {
+        if (!$start || !$this->slotBrowser->isOffered($planningId, (int) $state->typeId, $this->resourceIds($state, $resources), $start, $now)) {
             return $this->slotView($planningId, $state, $resources, $types, $now, 'slot_taken');
         }
 
@@ -156,22 +150,9 @@ class BookingPage
      */
     private function slotView(int $planningId, FlowState $state, array $resources, array $types, \DateTimeImmutable $now, string|null $error): PageView
     {
-        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) $state->day, $this->timeZone->get());
-        $slots = [];
-        $seen = [];
-
-        foreach ($this->slots($planningId, $state, $resources, $day, $day->modify('+1 day'), $now) as $slot) {
-            $time = $slot->start->format('H:i');
-
-            if (!isset($seen[$time])) {
-                $seen[$time] = true;
-                $slots[] = ['time' => $time, 'url' => $this->url(array_merge($state->query('slot'), ['slot' => $slot->start->format('Y-m-d\TH:i')]))];
-            }
-        }
-
         return new PageView('slot', [
-            'day' => $day->format('Y-m-d'),
-            'slots' => $slots,
+            'day' => (string) $state->day,
+            'slots' => $this->slotBrowser->day($planningId, (int) $state->typeId, $this->resourceIds($state, $resources), (string) $state->day, $now, $state->query('slot')),
             'error' => $error,
             'backUrl' => $this->url($state->query('day', 'slot')),
         ] + $this->context($types, $resources, $state));
@@ -180,64 +161,11 @@ class BookingPage
     /**
      * @param list<array<string, mixed>> $resources
      *
-     * @return array<string, mixed>
+     * @return list<int>
      */
-    private function week(int $planningId, FlowState $state, array $resources, \DateTimeImmutable $now): array
+    private function resourceIds(FlowState $state, array $resources): array
     {
-        $tz = $this->timeZone->get();
-        $local = $now->setTimezone($tz);
-        $currentWeek = $local->setISODate((int) $local->format('o'), (int) $local->format('W'))->setTime(0, 0);
-        $start = $currentWeek;
-
-        if (null !== $state->week) {
-            [$year, $week] = explode('-W', $state->week);
-            $start = max($currentWeek, $local->setISODate((int) $year, (int) $week)->setTime(0, 0));
-        }
-
-        $end = $start->modify('+7 days');
-        $rules = $this->plannings->getRules($planningId, $tz);
-        $limit = $now->getTimestamp() + $rules->maxAheadDays * 86400;
-
-        $counts = [];
-
-        foreach ($this->slots($planningId, $state, $resources, $start, $end, $now) as $slot) {
-            $date = $slot->start->format('Y-m-d');
-            $counts[$date][$slot->start->format('H:i')] = true;
-        }
-
-        $days = [];
-
-        for ($day = $start; $day < $end; $day = $day->modify('+1 day')) {
-            $date = $day->format('Y-m-d');
-            $n = \count($counts[$date] ?? []);
-            $days[] = ['date' => $date, 'weekday' => (int) $day->format('N'), 'slots' => $n, 'url' => $n > 0 ? $this->url(array_merge($state->query('day', 'slot', 'week'), ['day' => $date])) : null];
-        }
-
-        return [
-            'days' => $days,
-            'prevUrl' => $start > $currentWeek ? $this->url(array_merge($state->query('week', 'day', 'slot'), ['week' => $start->modify('-7 days')->format('o-\WW')])) : null,
-            'nextUrl' => $end->getTimestamp() <= $limit ? $this->url(array_merge($state->query('week', 'day', 'slot'), ['week' => $end->format('o-\WW')])) : null,
-        ];
-    }
-
-    /**
-     * @param list<array<string, mixed>> $resources
-     *
-     * @return list<Slot>
-     */
-    private function slots(int $planningId, FlowState $state, array $resources, \DateTimeImmutable $from, \DateTimeImmutable $to, \DateTimeImmutable $now): array
-    {
-        $ids = null !== $state->resourceId ? [$state->resourceId] : array_map(static fn (array $r): int => (int) $r['id'], $resources);
-        $schedules = $this->scheduleLoader->load($planningId, (int) $state->typeId, $ids, new TimeRange($from, $to));
-
-        return $this->calculator->compute(
-            $this->plannings->getRules($planningId, $this->timeZone->get()),
-            $this->plannings->getTypeRules((int) $state->typeId),
-            $schedules,
-            $from,
-            $to,
-            $now,
-        );
+        return null !== $state->resourceId ? [$state->resourceId] : array_map(static fn (array $r): int => (int) $r['id'], $resources);
     }
 
     private function done(Request $request, int $planningId): PageView|null
@@ -349,6 +277,6 @@ class BookingPage
      */
     private function url(array $query): string
     {
-        return '?'.http_build_query($query);
+        return SlotBrowser::url($query);
     }
 }

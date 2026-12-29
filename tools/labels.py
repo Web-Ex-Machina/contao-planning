@@ -208,3 +208,19 @@ LABELS['tl_content'] = {
     ]),
     'tl_content.wem_planning_legend': ('Planning', 'Planning'),
 }
+
+LABELS['default'].update(plain('MSC.wem_planning', {
+    'linkInvalid': ('This link is not valid any more.', 'Ce lien n\'est plus valide.'),
+    'move': ('Move', 'Déplacer'),
+    'cancel': ('Cancel the booking', 'Annuler le rendez-vous'),
+    'cancelQuestion': ('Do you really want to cancel this booking?', 'Voulez-vous vraiment annuler ce rendez-vous ?'),
+    'cancelConfirm': ('Yes, cancel', 'Oui, annuler'),
+    'moveQuestion': ('Move the booking to %date% at %time%?', 'Déplacer le rendez-vous au %date% à %time% ?'),
+    'moveConfirm': ('Yes, move', 'Oui, déplacer'),
+    'tooLateToChange': ('This booking can no longer be changed online. Please contact us.', 'Ce rendez-vous ne peut plus être modifié en ligne. Merci de nous contacter.'),
+    'message.moved': ('Your booking has been moved.', 'Votre rendez-vous a été déplacé.'),
+    'message.cancelled': ('Your booking has been cancelled.', 'Votre rendez-vous a été annulé.'),
+    'error.too_late': ('It is too late to change this booking.', 'Il est trop tard pour modifier ce rendez-vous.'),
+    'status.pending': ('Pending', 'En attente'),
+    'status.confirmed': ('Confirmed', 'Confirmé'),
+}))

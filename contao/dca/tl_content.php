@@ -17,3 +17,5 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['wem_planning_type'] = [
     'eval' => ['includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
     'sql' => 'int(10) unsigned NOT NULL default 0',
 ];
+
+$GLOBALS['TL_DCA']['tl_content']['palettes']['planning_manage'] = '{type_legend},type,headline;{template_legend:hide},customTpl;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID;{invisible_legend:hide},invisible,start,stop';

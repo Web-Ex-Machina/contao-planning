@@ -174,6 +174,58 @@
         <source>Sun</source>
         <target>Dim</target>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.linkInvalid">
+        <source>This link is not valid any more.</source>
+        <target>Ce lien n'est plus valide.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.move">
+        <source>Move</source>
+        <target>Déplacer</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancel">
+        <source>Cancel the booking</source>
+        <target>Annuler le rendez-vous</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelQuestion">
+        <source>Do you really want to cancel this booking?</source>
+        <target>Voulez-vous vraiment annuler ce rendez-vous ?</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelConfirm">
+        <source>Yes, cancel</source>
+        <target>Oui, annuler</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveQuestion">
+        <source>Move the booking to %date% at %time%?</source>
+        <target>Déplacer le rendez-vous au %date% à %time% ?</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveConfirm">
+        <source>Yes, move</source>
+        <target>Oui, déplacer</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.tooLateToChange">
+        <source>This booking can no longer be changed online. Please contact us.</source>
+        <target>Ce rendez-vous ne peut plus être modifié en ligne. Merci de nous contacter.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.moved">
+        <source>Your booking has been moved.</source>
+        <target>Votre rendez-vous a été déplacé.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.cancelled">
+        <source>Your booking has been cancelled.</source>
+        <target>Votre rendez-vous a été annulé.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.too_late">
+        <source>It is too late to change this booking.</source>
+        <target>Il est trop tard pour modifier ce rendez-vous.</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.pending">
+        <source>Pending</source>
+        <target>En attente</target>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.confirmed">
+        <source>Confirmed</source>
+        <target>Confirmé</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -138,7 +138,7 @@ class BookingPageTest extends DatabaseTestCase
     private function handle(Request $request): PageView
     {
         $s = new IntegrationServices(self::$db);
-        $page = new BookingPage($s->plannings, $s->resources, $s->bookings, $s->loader, $s->calculator, $s->bookingService, $s->tokens, $s->timeZone, new BookingFlow());
+        $page = new BookingPage($s->plannings, $s->resources, $s->bookings, $s->slotBrowser, $s->bookingService, $s->tokens, $s->timeZone, new BookingFlow());
 
         return $page->handle($request, $this->planning, null, self::dt('2026-03-02 08:00'));
     }

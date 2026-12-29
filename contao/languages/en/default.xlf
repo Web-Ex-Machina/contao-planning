@@ -131,6 +131,45 @@
       <trans-unit id="MSC.wem_planning.weekday.7">
         <source>Sun</source>
       </trans-unit>
+      <trans-unit id="MSC.wem_planning.linkInvalid">
+        <source>This link is not valid any more.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.move">
+        <source>Move</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancel">
+        <source>Cancel the booking</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelQuestion">
+        <source>Do you really want to cancel this booking?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.cancelConfirm">
+        <source>Yes, cancel</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveQuestion">
+        <source>Move the booking to %date% at %time%?</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.moveConfirm">
+        <source>Yes, move</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.tooLateToChange">
+        <source>This booking can no longer be changed online. Please contact us.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.moved">
+        <source>Your booking has been moved.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.message.cancelled">
+        <source>Your booking has been cancelled.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.error.too_late">
+        <source>It is too late to change this booking.</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.pending">
+        <source>Pending</source>
+      </trans-unit>
+      <trans-unit id="MSC.wem_planning.status.confirmed">
+        <source>Confirmed</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

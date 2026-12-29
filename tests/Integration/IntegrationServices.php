@@ -11,6 +11,7 @@ use WEM\PlanningBundle\Availability\BookingBusyBlockProvider;
 use WEM\PlanningBundle\Availability\ScheduleLoader;
 use WEM\PlanningBundle\Booking\BookingService;
 use WEM\PlanningBundle\Booking\BookingToken;
+use WEM\PlanningBundle\Front\SlotBrowser;
 use WEM\PlanningBundle\Repository\BookingRepository;
 use WEM\PlanningBundle\Repository\PlanningRepository;
 use WEM\PlanningBundle\Repository\ResourceRepository;
@@ -37,6 +38,8 @@ final class IntegrationServices
 
     public readonly BookingService $bookingService;
 
+    public readonly SlotBrowser $slotBrowser;
+
     public function __construct(
         Connection $db,
         public readonly EventDispatcher $dispatcher = new EventDispatcher(),
@@ -48,6 +51,7 @@ final class IntegrationServices
         $this->calculator = new AvailabilityCalculator();
         $this->tokens = new BookingToken('test');
         $this->timeZone = new TimeZoneProvider('Europe/Paris');
+        $this->slotBrowser = new SlotBrowser($this->plannings, $this->loader, $this->calculator, $this->timeZone);
         $this->bookingService = new BookingService($db, $this->plannings, $this->resources, $this->bookings, $this->loader, $this->calculator, $this->tokens, $dispatcher, $this->timeZone);
     }
 }
